@@ -77,7 +77,7 @@ const COURSE_CARDS: CourseComparisonCard[] = [
     headerLabel: 'COURSE S · SPECIAL CARE',
     subtitle: '대표원장 1:1 맞춤 설계',
     title: '스페셜 케어',
-    priceMain: '상담 후 개별 설계',
+    priceMain: '비용: 상담 후 개별 설계',
     description: 'C 어드밴스드과정 전체를 기본으로, 사건과 심리 상황에 맞춰 필요한 상담 · 검사 · 교육을 더하는 1:1 맞춤 과정입니다.',
     features: [
       'C 과정 전체 포함',
@@ -362,7 +362,7 @@ export const LandingPopup: React.FC = () => {
                         {/* Price / Fee */}
                         <div className="mt-3 sm:mt-3.5">
                           {card.isSpecial ? (
-                            <span className="text-[20px] sm:text-[21px] font-extrabold tracking-[-0.02em] text-[#E0BF60]">
+                            <span className="text-[17.5px] sm:text-[18px] font-extrabold tracking-[-0.02em] text-[#E0BF60]">
                               {card.priceMain}
                             </span>
                           ) : (

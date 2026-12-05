@@ -590,7 +590,7 @@ const ProgramOverviewPage: React.FC = () => {
                 <h3>
                   <b className="lt">S</b>스페셜 케어
                 </h3>
-                <div className="pr pr-consult">상담 후 개별 설계</div>
+                <div className="pr pr-consult">비용: 상담 후 개별 설계</div>
                 <p className="ds">
                   C 어드밴스드과정 전체를 기본으로, 사건과 심리 상황에 맞춰 필요한 상담 · 검사 · 교육을 더하는 1:1 맞춤 과정입니다.
                 </p>
@@ -657,7 +657,7 @@ const ProgramOverviewPage: React.FC = () => {
               >
                 <b>S</b>
                 <span>
-                  스페셜 케어<small>상담 후 개별 설계</small>
+                  스페셜 케어<small>비용: 상담 후 개별 설계</small>
                 </span>
               </button>
             </div>
@@ -1024,7 +1024,7 @@ const ProgramOverviewPage: React.FC = () => {
                       <h4>성범죄 S 스페셜 케어 과정</h4>
                     </div>
                   </div>
-                  <div className="p p-consult">상담 후 개별 설계</div>
+                  <div className="p p-consult">비용: 상담 후 개별 설계</div>
                 </div>
                 <div className="tsum">
                   <div className="y">

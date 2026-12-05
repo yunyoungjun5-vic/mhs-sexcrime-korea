@@ -910,7 +910,7 @@ const ProgramAPage: React.FC = () => {
             <div className="cm s">
               <div className="lt">S</div>
               <h5>스페셜 케어</h5>
-              <div className="pr">상담 후 개별 설계</div>
+              <div className="pr">비용: 상담 후 개별 설계</div>
               <p className="sd">
                 사건의 성격과 진행 단계, 내담자의 심리적 상태를 면밀히 검토한 뒤 그에 맞는 구성과 비용을 개별적으로 설계합니다.
               </p>

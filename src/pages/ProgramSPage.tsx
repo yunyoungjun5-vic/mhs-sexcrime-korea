@@ -121,7 +121,7 @@ const ProgramSPage: React.FC = () => {
                 정해진 과정이 아닌, 한 사람의 사건과 심리 상황에 맞춰 설계하는 1:1 맞춤 과정입니다.
               </p>
               <div className="price sx">
-                <b>상담 후 개별 설계</b>
+                <b>비용: 상담 후 개별 설계</b>
               </div>
               <dl className="spec">
                 <div>
@@ -830,7 +830,7 @@ const ProgramSPage: React.FC = () => {
               <span className="pm">현재 과정 · PREMIUM 1:1</span>
               <div className="lt">S</div>
               <h5>스페셜 케어</h5>
-              <div className="pr">상담 후 개별 설계</div>
+              <div className="pr">비용: 상담 후 개별 설계</div>
               <p className="pd">
                 사건의 성격과 진행 단계, 내담자의 심리적 상태를 면밀히 검토한 뒤 그에 맞는 구성과 비용을 개별적으로 설계합니다.
               </p>
