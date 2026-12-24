@@ -33,11 +33,11 @@ const COURSE_CARDS: CourseComparisonCard[] = [
     title: '베이직과정',
     priceMain: '200,000',
     priceUnit: '원',
-    description: '재범방지교육, 준법정신 강화교육, 반성·성찰 행동변화교육 및 CBT 기반의 기본 실천자료로 구성됩니다.',
+    description: '재범방지교육, 준법·책임의식 강화교육, 반성·성찰 행동변화교육 및 CBT 기반의 기본 실천자료로 구성됩니다.',
     features: [
       '온라인 교육 3종',
       '수료증 및 교육 소감문',
-      'CBT 실천계획과 서약자료',
+      'CBT 자기점검지 · 행동변화 계획서',
     ],
     to: '/program/a',
   },
@@ -60,15 +60,16 @@ const COURSE_CARDS: CourseComparisonCard[] = [
   {
     code: 'C',
     headerLabel: 'COURSE C · ADVANCED',
-    subtitle: 'Zoom 심화교육 및 평가면담',
+    subtitle: '온라인 집중교육 및 맞춤 면담',
     title: '어드밴스드과정',
     priceMain: '500,000',
     priceUnit: '원',
-    description: 'B의 교육 · 심리검사 · 평가 소견서에 실시간 Zoom 심화교육과 K-SORAS-G 평가면담이 추가됩니다.',
+    description: 'B의 교육 · 심리검사 · 평가 소견서에 실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G 기반 맞춤 면담이 추가됩니다.',
     features: [
       'B 교육 · 심리검사 포함',
-      '실시간 Zoom 심화교육',
-      'K-SORAS-G 평가면담',
+      '실시간 온라인 집중교육 (Zoom or 전화)',
+      'K-SORAS-G 기반 맞춤 면담',
+      '재범가능성 심층 의견서',
     ],
     to: '/program/c',
   },
@@ -264,6 +265,8 @@ export const LandingPopup: React.FC = () => {
           className={
             activePopup === 'first'
               ? "flex-1 overflow-y-auto md:overflow-y-hidden overflow-x-hidden overscroll-contain md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden"
+              : activePopup === 'second'
+              ? "flex-1 overflow-y-auto overflow-x-hidden overscroll-contain max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
               : "flex-1 overflow-y-auto overflow-x-hidden overscroll-contain"
           }
         >
@@ -278,7 +281,7 @@ export const LandingPopup: React.FC = () => {
                   </span>
                 </h2>
                 <p className="mt-2.5 sm:mt-3 text-[12.5px] sm:text-[14px] leading-[1.6] text-[#555F5B] break-keep">
-                  온라인 교육과 기본 실천자료부터 전문 심리검사, 전문가 평가와 실시간 심화교육까지 필요한 준비 범위에 따라 선택할 수 있습니다.
+                  온라인 교육과 기본 실천자료부터 전문 심리검사, 전문가 평가와 실시간 집중교육까지 필요한 준비 범위에 따라 선택할 수 있습니다.
                 </p>
               </div>
 
@@ -320,11 +323,9 @@ export const LandingPopup: React.FC = () => {
                       : 'bg-[#CEA946] text-[#112318]';
 
                   return (
-                    <Link
+                    <div
                       key={card.code}
-                      to={card.to}
-                      onClick={() => setActivePopup(null)}
-                      className={`group rounded-[14px] overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 ${cardWrapperClass}`}
+                      className={`rounded-[14px] overflow-hidden flex flex-col ${cardWrapperClass}`}
                     >
                       {/* Card Top Bar */}
                       <div
@@ -417,7 +418,7 @@ export const LandingPopup: React.FC = () => {
                           </ul>
                         </div>
                       </div>
-                    </Link>
+                    </div>
                   );
                 })}
               </div>
@@ -425,18 +426,14 @@ export const LandingPopup: React.FC = () => {
           ) : activePopup === 'first' ? (
             <>
               {/* First Popup Image */}
-              <Link
-                to="/about/experts"
-                onClick={() => setActivePopup(null)}
-                className="w-full block leading-none cursor-pointer overflow-hidden"
-              >
+              <div className="w-full block leading-none overflow-hidden">
                 <img
                   src={FIRST_POPUP_IMAGE_URL}
                   alt="성범죄 가해자 상담 및 재범방지 교육 안내"
                   className="block w-full h-auto md:max-h-[calc(89vh-116px)] md:object-contain select-none"
                   loading="eager"
                 />
-              </Link>
+              </div>
 
               {/* Action Button: 상담전문가 페이지 바로가기 */}
               <Link
@@ -452,18 +449,14 @@ export const LandingPopup: React.FC = () => {
           ) : (
             <>
               {/* Second Popup: 방송 출연 · 언론 보도 · 강연 안내 */}
-              <Link
-                to="/media/appearance"
-                onClick={() => setActivePopup(null)}
-                className="w-full block group relative cursor-pointer overflow-hidden isolate"
-              >
+              <div className="w-full block relative overflow-hidden isolate">
                 <img
                   src={SECOND_POPUP_IMAGE_URL}
                   alt="주요 방송 언론 보도 및 강연 안내 포스터"
-                  className="w-full h-auto block select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-auto block select-none"
                   loading="eager"
                 />
-              </Link>
+              </div>
 
               {/* Action Button: 방송 출연 · 강연 기록보기 */}
               <Link
