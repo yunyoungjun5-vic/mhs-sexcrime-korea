@@ -17,11 +17,11 @@ const FAQ_ITEMS = [
   },
   {
     q: '모든 교육을 온라인으로 진행할 수 있나요?',
-    a: '동영상 교육과 작성과제, PAI(또는 TCI) · KISD 검사는 온라인 또는 모바일로 진행하며, C의 Zoom 심화교육과 평가면담은 정해진 시간에 실시간으로 참여합니다. S 과정의 개인상담과 가족 상담은 Zoom 또는 대면 중에서 선택할 수 있습니다.',
+    a: '동영상 교육과 작성과제, PAI(또는 TCI) · KISD 검사는 온라인 또는 모바일로 진행하며, C의 온라인 집중교육(Zoom or 전화)과 맞춤 면담은 정해진 시간에 실시간으로 참여합니다. S 과정의 개인상담과 가족 상담은 대면 또는 비대면(실시간 전화 통화나 Zoom) 중에서 선택할 수 있습니다.',
   },
   {
     q: 'A, B, C, S 과정은 무엇이 다른가요?',
-    a: 'A는 온라인 교육과 기본 실천자료로 구성됩니다. B에는 PAI(또는 TCI) · KISD 심리검사와 재범 가능성 평가 소견서가 추가되며, C에는 실시간 Zoom 심화교육과 K-SORAS-G 평가면담이 추가됩니다. S는 C 과정 전체를 기본으로 대표원장 1:1 개인상담, 추가 심리검사, 가족 상담, 추가 교육 등을 사건과 심리 상황에 맞춰 더하는 맞춤 과정이며, 구성과 비용은 상담 후 개별 안내해 드립니다.',
+    a: 'A는 온라인 교육과 기본 실천자료로 구성됩니다. B에는 PAI(또는 TCI) · KISD 심리검사와 재범 가능성 평가 소견서가 추가되며, C에는 실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G 기반 맞춤 면담이 추가됩니다. S는 C 과정 전체를 기본으로 대표원장 1:1 개인상담, 추가 심리검사, 가족 상담, 추가 교육 등을 사건과 심리 상황에 맞춰 더하는 맞춤 과정이며, 구성과 비용은 상담 후 개별 안내해 드립니다.',
   },
   {
     q: '스페셜 케어 과정은 어떻게 신청하나요?',
@@ -36,12 +36,12 @@ const FAQ_ITEMS = [
     a: '검사 안내를 받은 후 온라인 또는 모바일 방식으로 응답합니다. 완료된 검사 결과는 전문가가 교육 참여 내용 및 작성자료와 함께 검토하여 과정별 평가자료 작성에 활용합니다.',
   },
   {
-    q: 'Zoom 심화교육과 K-SORAS-G 평가면담은 무엇인가요?',
-    a: 'C 과정에서 전문가와 실시간 화상 방식으로 진행합니다. 사건 관련 인식, 행동 위험요인, 자기통제, 보호요인과 재범방지 실천계획 등을 보다 심층적으로 점검합니다.',
+    q: '온라인 집중교육과 K-SORAS-G 기반 맞춤 면담은 무엇인가요?',
+    a: 'C 과정에서 온라인 교육과 심리검사를 마친 뒤, 전문가와 일정을 조율하여 Zoom 또는 전화로 실시간 진행합니다. 사건 발생 과정과 고위험 상황, 성 관련 인식과 행동 패턴, 자기통제와 보호요인, 재범방지 실천계획 등을 심층적으로 점검하며, 그 내용은 재범가능성 심층 의견서에 반영됩니다.',
   },
   {
     q: '교육 완료까지 얼마나 걸리나요?',
-    a: '온라인 교육과 작성자료는 참여자의 진행 속도에 따라 달라집니다. 심리검사, 전문가 검토와 Zoom 심화교육이 포함된 과정은 검사 완료와 일정 조율을 위한 추가 기간이 필요합니다.',
+    a: '온라인 교육과 작성자료는 참여자의 진행 속도에 따라 달라집니다. 심리검사, 전문가 검토와 온라인 집중교육이 포함된 과정은 검사 완료와 일정 조율을 위한 추가 기간이 필요합니다.',
   },
   {
     q: '결과자료를 경찰 · 검찰 · 법원에 제출할 수 있나요?',
@@ -109,13 +109,13 @@ const ProgramOverviewPage: React.FC = () => {
             <br />
             <em>A · B · C · S</em> 과정 및 신청
           </h1>
-          <p>온라인 교육 · 전문 심리검사 · 실시간 Zoom 심화교육</p>
+          <p>온라인 교육 · 전문 심리검사 · 실시간 온라인 집중교육</p>
           <div className="tags">
             <span>온라인 교육</span>
             <span>PC · 모바일 수강</span>
             <span>과정별 결과자료 제공</span>
-            <span>1:1 교육 (대면 또는 실시간 Zoom)</span>
-            <span>1:1 심리상담 (대면 또는 실시간 Zoom)</span>
+            <span>1:1 교육 (대면 또는 실시간 Zoom · 전화)</span>
+            <span>1:1 심리상담 (대면 또는 실시간 Zoom · 전화)</span>
             <span>비밀보장</span>
           </div>
         </div>
@@ -160,8 +160,8 @@ const ProgramOverviewPage: React.FC = () => {
             사건에 이르게 된 판단과 행동 과정을 돌아보고, 동의와 경계에 대한 인식, 성 관련 인지왜곡, 충동 조절과 디지털 매체 이용 행동을 구체적으로 점검하는 심리교육 과정입니다.
           </p>
           <p className="lead lead-mt">
-            재범방지교육, 준법정신 강화교육, 반성⁠·⁠성찰 행동변화교육을 기본으로 운영하며, 선택 과정에 따라{' '}
-            <b>PAI(또는 TCI) · KISD 심리검사, 재범 가능성 평가 소견서, 실시간 Zoom 심화교육과 K-SORAS-G 평가면담</b>을 제공합니다.
+            재범방지교육, 준법·책임의식 강화교육, 반성⁠·⁠성찰 행동변화교육을 기본으로 운영하며, 선택 과정에 따라{' '}
+            <b>PAI(또는 TCI) · KISD 심리검사, 재범 가능성 평가 소견서, 실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G 기반 맞춤 면담</b>을 제공합니다.
           </p>
           <div className="notebar">
             본 교육은 사건에 대한 법률적 판단이나 공식 감정평가를 대신하지 않습니다. 교육방식과 제공자료는 선택 과정에 따라 달라질 수 있습니다.
@@ -202,7 +202,7 @@ const ProgramOverviewPage: React.FC = () => {
                 </svg>
               </div>
               <h4>온라인 심리교육 3종</h4>
-              <p>성범죄 재범방지교육, 준법정신 강화교육, 반성⁠·⁠성찰 행동변화교육을 온라인으로 이수합니다.</p>
+              <p>성범죄 재범방지교육, 준법·책임의식 강화교육, 반성⁠·⁠성찰 행동변화교육을 온라인으로 이수합니다.</p>
             </div>
             <div className="card hv sc">
               <span className="no">03</span>
@@ -235,8 +235,8 @@ const ProgramOverviewPage: React.FC = () => {
                   <path d="M16 10l6-3v10l-6-3z" />
                 </svg>
               </div>
-              <h4>Zoom 심화교육과 평가면담</h4>
-              <p>C 과정에서는 실시간 Zoom 심화교육과 K-SORAS-G(Korean Sex Offender Risk Assessment Scale, 한국 성범죄자 위험성 평가척도) 평가면담을 진행합니다.</p>
+              <h4>온라인 집중교육과 맞춤 면담</h4>
+              <p>C 과정에서는 실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G(한국 성범죄자 위험성 평가척도) 기반 맞춤 면담을 진행합니다.</p>
             </div>
             <div className="card hv sc">
               <span className="no">06</span>
@@ -247,11 +247,11 @@ const ProgramOverviewPage: React.FC = () => {
                 </svg>
               </div>
               <h4>과정별 결과자료 제공</h4>
-              <p>교육 완료 후 수료증, CBT(인지행동치료) 자료, 실천계획서와 과정별 심리검사 · 평가자료를 제공합니다.</p>
+              <p>교육 완료 후 수료증, CBT(인지행동치료) 자기점검지, 재범방지 행동변화 계획서와 과정별 심리검사 · 평가자료를 제공합니다.</p>
             </div>
           </div>
           <div className="notebar notebar-full">
-            심리검사, 평가면담과 평가 소견서는 선택한 과정에 따라 포함 여부가 달라집니다.
+            심리검사, 맞춤 면담과 소견서 · 의견서는 선택한 과정에 따라 포함 여부가 달라집니다.
           </div>
         </div>
       </section>
@@ -266,7 +266,7 @@ const ProgramOverviewPage: React.FC = () => {
             <em>평가 결과를 행동변화 계획으로 연결합니다.</em>
           </h2>
           <p className="lead">
-            PAI(또는 TCI) · KISD 심리검사와 K-SORAS-G 평가면담을 과정에 따라 실시하고, 전문가가 결과와 교육 참여 자료를 종합적으로 검토합니다.{' '}
+            PAI(또는 TCI) · KISD 심리검사와 K-SORAS-G 기반 맞춤 면담을 과정에 따라 실시하고, 전문가가 결과와 교육 참여 자료를 종합적으로 검토합니다.{' '}
             <b>무엇을 점검하고, 무엇을 개선해야 하는지 구체화하는 과정</b>입니다.
           </p>
           <div className="chips">
@@ -280,7 +280,7 @@ const ProgramOverviewPage: React.FC = () => {
               <span>객관적 검사 도구로 심리적 특성 측정</span>
             </div>
             <div className="g2">
-              <b>평가면담</b>
+              <b>맞춤 면담</b>
               <span>전문가 면담으로 위험요인 검토</span>
             </div>
           </div>
@@ -349,20 +349,20 @@ const ProgramOverviewPage: React.FC = () => {
             </div>
             <div className="card ac c3">
               <div className="top">
-                <span>평가면담</span>
+                <span>맞춤 면담</span>
                 <b>코스 C 시행</b>
               </div>
               <div className="bd">
                 <div className="nm">K-SORAS-G</div>
-                <div className="ko">한국 성범죄자 위험성 평가척도 (Korean Sex Offender Risk Assessment Scale) 평가면담</div>
+                <div className="ko">한국 성범죄자 위험성 평가척도 (Korean Sex Offender Risk Assessment Scale) 기반 맞춤 면담</div>
                 <h4>
                   재범 관련 위험요인을
                   <br />
                   구조적으로 검토
                 </h4>
-                <p>평가면담을 통해 재범 관련 위험요인을 살펴보고, 면담 결과를 다른 교육 · 평가자료와 함께 종합적으로 검토합니다.</p>
+                <p>Zoom 또는 전화로 진행하는 맞춤 면담을 통해 재범 관련 위험요인을 살펴보고, 면담 결과를 다른 교육 · 평가자료와 함께 종합적으로 검토합니다.</p>
                 <div className="use">
-                  <small>심화과정에서는 이렇게 활용</small>
+                  <small>C 과정에서는 이렇게 활용</small>
                   <span>위험 상황 대처 및 재범방지 계획의 참고자료</span>
                 </div>
               </div>
@@ -400,7 +400,7 @@ const ProgramOverviewPage: React.FC = () => {
           </div>
           <div className="arow">
             <p>
-              * PAI(또는 TCI) · KISD는 B~C, K-SORAS-G 평가면담은 C에 포함됩니다. 검사는 서로 다른 목적의 도구이며, 단일 검사만으로 재범 여부를 확정하지 않습니다. 센터의 자료는 공공기관의 공식 평가나 법률적 판단을 대신하지 않습니다.
+              * PAI(또는 TCI) · KISD는 B~C, K-SORAS-G 기반 맞춤 면담은 C에 포함됩니다. 검사는 서로 다른 목적의 도구이며, 단일 검사만으로 재범 여부를 확정하지 않습니다. 센터의 자료는 공공기관의 공식 평가나 법률적 판단을 대신하지 않습니다.
             </p>
             <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')} className="btn btn-g">
               <span className="arr">A,B,C,S 과정 비교하기 </span>
@@ -418,7 +418,7 @@ const ProgramOverviewPage: React.FC = () => {
             <br />
             <em>어떻게 진행되나요?</em>
           </h2>
-          <p className="lead">과정 선택과 온라인 교육부터 심리검사, 심화면담과 결과자료 제공까지 단계별로 진행합니다.</p>
+          <p className="lead">과정 선택과 온라인 교육부터 심리검사, 집중교육 · 맞춤 면담과 결과자료 제공까지 단계별로 진행합니다.</p>
           <div className="steps">
             <div className="st">
               <span className="n">01</span>
@@ -430,7 +430,7 @@ const ProgramOverviewPage: React.FC = () => {
               <span className="n">02</span>
               <small>ONLINE EDUCATION</small>
               <h5>온라인 교육 및 작성과제</h5>
-              <p>온라인 교육 3종을 수강하고 소감문, 반성⁠·⁠성찰 활동자료와 CBT 실천계획을 작성합니다.</p>
+              <p>온라인 교육 3종을 수강하고 소감문, 반성⁠·⁠성찰 문답자료와 CBT 자기점검지 · 행동변화 계획서를 작성합니다.</p>
             </div>
             <div className="st">
               <span className="n">03</span>
@@ -441,8 +441,8 @@ const ProgramOverviewPage: React.FC = () => {
             <div className="st">
               <span className="n">04</span>
               <small>ADVANCED INTERVIEW</small>
-              <h5>Zoom 심화교육 · 면담</h5>
-              <p>C 과정은 일정을 조율하여 실시간 Zoom 심화교육과 K-SORAS-G 평가면담을 진행합니다.</p>
+              <h5>온라인 집중교육 · 맞춤 면담</h5>
+              <p>C 과정은 일정을 조율하여 실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G 기반 맞춤 면담을 진행합니다.</p>
             </div>
             <div className="st">
               <span className="n">05</span>
@@ -451,7 +451,7 @@ const ProgramOverviewPage: React.FC = () => {
               <p>완료된 교육 · 과제 · 검사와 면담 내용을 확인한 후 과정별 수료자료와 평가자료를 제공합니다.</p>
             </div>
           </div>
-          <p className="foot foot-dark">심리검사와 실시간 평가면담은 B~C 과정의 구성에 따라 진행됩니다.</p>
+          <p className="foot foot-dark">심리검사는 B~C, 실시간 집중교육과 맞춤 면담은 C 과정의 구성에 따라 진행됩니다.</p>
         </div>
       </section>
 
@@ -464,7 +464,7 @@ const ProgramOverviewPage: React.FC = () => {
             <br />
             <em>어떤 자료로 남을까요?</em>
           </h2>
-          <p className="lead">성범죄 · 디지털성범죄 재범방지교육의 수료자료부터 전문 평가자료, 심화교육 참여 기록까지 체계적으로 정리합니다.</p>
+          <p className="lead">성범죄 · 디지털성범죄 재범방지교육의 수료자료부터 전문 평가자료, 집중교육 참여 기록까지 체계적으로 정리합니다.</p>
           <div className="mgrid">
             <div className="card hv mv">
               <div className="img">
@@ -475,7 +475,7 @@ const ProgramOverviewPage: React.FC = () => {
               <div className="tx">
                 <small>01 / 03</small>
                 <h5>교육 수료자료</h5>
-                <p>성범죄 재범방지 · 준법정신 · 반성⁠·⁠성찰 행동변화교육 수료자료</p>
+                <p>성범죄 재범방지 · 준법·책임의식 · 반성⁠·⁠성찰 행동변화교육 수료자료</p>
               </div>
             </div>
             <div className="card hv mv">
@@ -487,7 +487,7 @@ const ProgramOverviewPage: React.FC = () => {
               <div className="tx">
                 <small>02 / 03</small>
                 <h5>전문 평가 · 실천자료</h5>
-                <p>평가 소견서 · CBT 실천계획서 · 서약 및 후속관리 자료</p>
+                <p>평가 소견서 · 심층 의견서 · CBT 행동변화 계획서 · 서약 및 사후지원 자료</p>
               </div>
             </div>
             <div className="card hv mv">
@@ -498,8 +498,8 @@ const ProgramOverviewPage: React.FC = () => {
               </div>
               <div className="tx">
                 <small>03 / 03</small>
-                <h5>Zoom 심화교육 자료</h5>
-                <p>실시간 Zoom 심화교육 수료증과 K-SORAS-G 평가면담 자료</p>
+                <h5>집중교육 · 맞춤 면담 자료</h5>
+                <p>성범죄 재범방지 집중교육 수료증과 K-SORAS-G 기반 맞춤 면담 자료</p>
               </div>
             </div>
           </div>
@@ -522,7 +522,7 @@ const ProgramOverviewPage: React.FC = () => {
             <em>A · B · C · S 과정 비교</em>
           </h2>
           <p className="lead">
-            온라인 교육과 기본 실천자료부터 전문 심리검사, 전문가 평가와 실시간 심화교육까지 필요한 준비 범위에 따라 선택할 수 있습니다.
+            온라인 교육과 기본 실천자료부터 전문 심리검사, 전문가 평가와 실시간 집중교육까지 필요한 준비 범위에 따라 선택할 수 있습니다.
           </p>
           <div className="cgrid">
             <Link to="/program/a" className="card hv cc n1">
@@ -535,11 +535,11 @@ const ProgramOverviewPage: React.FC = () => {
                 <div className="pr">
                   200,000<small>원</small>
                 </div>
-                <p className="ds">재범방지교육, 준법정신 강화교육, 반성⁠·⁠성찰 행동변화교육 및 CBT 기반의 기본 실천자료로 구성됩니다.</p>
+                <p className="ds">재범방지교육, 준법·책임의식 강화교육, 반성⁠·⁠성찰 행동변화교육 및 CBT 기반의 기본 실천자료로 구성됩니다.</p>
                 <ul>
                   <li>온라인 교육 3종</li>
                   <li>수료증 및 교육 소감문</li>
-                  <li>CBT 실천계획과 서약자료</li>
+                  <li>CBT 자기점검지 · 행동변화 계획서</li>
                 </ul>
                 <span className="lk">상세내용 확인 및 신청하기</span>
               </div>
@@ -567,18 +567,19 @@ const ProgramOverviewPage: React.FC = () => {
             <Link to="/program/c" className="card hv cc n3">
               <div className="top">COURSE C · ADVANCED</div>
               <div className="bd">
-                <span className="cat">Zoom 심화교육 및 평가면담</span>
+                <span className="cat">온라인 집중교육 및 맞춤 면담</span>
                 <h3>
                   <b className="lt">C</b>어드밴스드과정
                 </h3>
                 <div className="pr">
                   500,000<small>원</small>
                 </div>
-                <p className="ds">B의 교육 · 심리검사 · 평가 소견서에 실시간 Zoom 심화교육과 K-SORAS-G 평가면담이 추가됩니다.</p>
+                <p className="ds">B의 교육 · 심리검사 · 평가 소견서에 실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G 기반 맞춤 면담이 추가됩니다.</p>
                 <ul>
                   <li>B 교육 · 심리검사 포함</li>
-                  <li>실시간 Zoom 심화교육</li>
-                  <li>K-SORAS-G 평가면담</li>
+                  <li>실시간 온라인 집중교육 (Zoom or 전화)</li>
+                  <li>K-SORAS-G 기반 맞춤 면담</li>
+                  <li>재범가능성 심층 의견서</li>
                 </ul>
                 <span className="lk">상세내용 확인 및 신청하기</span>
               </div>
@@ -688,7 +689,7 @@ const ProgramOverviewPage: React.FC = () => {
                     <b>—</b>
                   </div>
                   <div className="n">
-                    <small>Zoom 심화교육</small>
+                    <small>온라인 집중교육</small>
                     <b>—</b>
                   </div>
                 </div>
@@ -699,17 +700,17 @@ const ProgramOverviewPage: React.FC = () => {
                   </h5>
                   <div className="chk">
                     <div>성범죄 재범방지교육 수료증</div>
-                    <div>준법정신 강화교육 수료증</div>
+                    <div>준법·책임의식 강화교육 수료증</div>
                     <div>반성⁠·⁠성찰 행동변화교육 수료증</div>
                     <div>성범죄 재범방지교육 소감문</div>
-                    <div>준법정신 강화교육 소감문</div>
-                    <div>인지행동치료(CBT) 기초 양식</div>
-                    <div>인지행동치료(CBT) 실천 계획서</div>
+                    <div>준법·책임의식 강화교육 이수 소감문</div>
+                    <div>인지행동치료(CBT) 기본 자기점검지</div>
+                    <div>인지행동치료(CBT) 기반 재범방지 행동변화 계획서</div>
                     <div>반성⁠·⁠성찰 행동변화교육 문답자료</div>
-                    <div>준법서약서</div>
-                    <div>금주서약서 (필요시 제공)</div>
-                    <div>성범죄 근절 서약서</div>
-                    <div>성범죄 재범방지 후속관리 동의서</div>
+                    <div>성범죄 영구단절 확약서</div>
+                    <div>준법생활 실천 서약서</div>
+                    <div>단주 이행 서약서 (필요시 제공)</div>
+                    <div>재범방지 사후지원 참여 동의서</div>
                   </div>
                   <div className="tnote">과정별 결과자료는 교육 참여와 재범방지 노력을 정리하여 제출용 참고자료로 활용할 수 있도록 제공합니다.</div>
                   <div className="tbtn">
@@ -756,7 +757,7 @@ const ProgramOverviewPage: React.FC = () => {
                     <b>05</b>
                     <div>
                       <small>STEP 05</small>
-                      <span>교육 종료 및 자료 제출</span>
+                      <span>교육 종료 및 자료 발급</span>
                     </div>
                   </li>
                 </ul>
@@ -789,36 +790,36 @@ const ProgramOverviewPage: React.FC = () => {
                     <b>포함</b>
                   </div>
                   <div className="n">
-                    <small>Zoom 심화교육</small>
+                    <small>온라인 집중교육</small>
                     <b>—</b>
                   </div>
                 </div>
                 <div className="tbd">
-                  <p className="tdesc">A 과정에 PAI(또는 TCI) · KISD 온라인 심리검사와 임상심리사 재범 가능성 평가 소견서가 더해집니다.</p>
+                  <p className="tdesc">A 과정에 PAI(또는 TCI) · KISD 온라인 심리검사와 재범가능성 평가 소견서가 더해집니다.</p>
                   <h5>
                     수료 후 준비 자료 <span>15종</span>
                   </h5>
                   <div className="chk">
                     <div>성범죄 재범방지교육 수료증</div>
-                    <div>준법정신 강화교육 수료증</div>
+                    <div>준법·책임의식 강화교육 수료증</div>
                     <div>반성⁠·⁠성찰 행동변화교육 수료증</div>
                     <div>성범죄 재범방지교육 소감문</div>
-                    <div>준법정신 강화교육 소감문</div>
-                    <div>인지행동치료(CBT) 기초 양식</div>
-                    <div>인지행동치료(CBT) 실천 계획서</div>
+                    <div>준법·책임의식 강화교육 이수 소감문</div>
+                    <div>인지행동치료(CBT) 기본 자기점검지</div>
+                    <div>인지행동치료(CBT) 기반 재범방지 행동변화 계획서</div>
                     <div>반성⁠·⁠성찰 행동변화교육 문답자료</div>
-                    <div>준법서약서</div>
-                    <div>금주서약서 (필요시 제공)</div>
-                    <div>성범죄 근절 서약서</div>
-                    <div>성범죄 재범방지 후속관리 동의서</div>
+                    <div>성범죄 영구단절 확약서</div>
+                    <div>준법생활 실천 서약서</div>
+                    <div>단주 이행 서약서 (필요시 제공)</div>
+                    <div>재범방지 사후지원 참여 동의서</div>
                     <div className="add" data-tag="B 추가">
-                      PAI(성격평가, 또는 TCI) 온라인 검사
+                      PAI 성격평가검사(또는 TCI) 결과자료
                     </div>
                     <div className="add" data-tag="B 추가">
-                      KISD(성일탈) 온라인 검사
+                      KISD 검사 결과자료
                     </div>
                     <div className="add" data-tag="B 추가">
-                      임상심리사 재범 가능성 평가 소견서
+                      재범가능성 평가 소견서
                     </div>
                   </div>
                   <div className="tnote">과정별 결과자료는 교육 참여와 재범방지 노력을 정리하여 제출용 참고자료로 활용할 수 있도록 제공합니다.</div>
@@ -873,7 +874,7 @@ const ProgramOverviewPage: React.FC = () => {
                     <b>06</b>
                     <div>
                       <small>STEP 06</small>
-                      <span>교육 종료 및 자료 제출</span>
+                      <span>교육 종료 및 자료 발급</span>
                     </div>
                   </li>
                 </ul>
@@ -895,7 +896,7 @@ const ProgramOverviewPage: React.FC = () => {
                 <div className="tsum">
                   <div className="y">
                     <small>온라인 교육</small>
-                    <b>3종 + 심화</b>
+                    <b>3종 + 집중교육</b>
                   </div>
                   <div className="y">
                     <small>심리검사</small>
@@ -906,45 +907,45 @@ const ProgramOverviewPage: React.FC = () => {
                     <b>심층 의견서</b>
                   </div>
                   <div className="y">
-                    <small>Zoom 심화교육</small>
+                    <small>온라인 집중교육</small>
                     <b>포함</b>
                   </div>
                 </div>
                 <div className="tbd">
-                  <p className="tdesc">B 과정에 실시간 Zoom 심화교육, K-SORAS-G 평가 면담과 심층 의견서가 더해집니다.</p>
+                  <p className="tdesc">B 과정에 인지행동치료(CBT) 심층 자기점검지, 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담과 심층 의견서가 더해집니다.</p>
                   <h5>
                     수료 후 준비 자료 <span>18종</span>
                   </h5>
                   <div className="chk">
+                    <div className="add" data-tag="C 추가">
+                      성범죄 재범방지 집중교육 수료증
+                    </div>
                     <div>성범죄 재범방지교육 수료증</div>
-                    <div>준법정신 강화교육 수료증</div>
+                    <div>준법·책임의식 강화교육 수료증</div>
                     <div>반성⁠·⁠성찰 행동변화교육 수료증</div>
                     <div>성범죄 재범방지교육 소감문</div>
-                    <div>준법정신 강화교육 소감문</div>
-                    <div>인지행동치료(CBT) 기초 양식</div>
-                    <div>인지행동치료(CBT) 실천 계획서</div>
+                    <div>준법·책임의식 강화교육 이수 소감문</div>
+                    <div>인지행동치료(CBT) 기본 자기점검지</div>
+                    <div className="add" data-tag="C 추가">
+                      인지행동치료(CBT) 심층 자기점검지
+                    </div>
+                    <div>인지행동치료(CBT) 기반 재범방지 행동변화 계획서</div>
                     <div>반성⁠·⁠성찰 행동변화교육 문답자료</div>
-                    <div>준법서약서</div>
-                    <div>금주서약서 (필요시 제공)</div>
-                    <div>성범죄 근절 서약서</div>
-                    <div>성범죄 재범방지 후속관리 동의서</div>
+                    <div>성범죄 영구단절 확약서</div>
+                    <div>준법생활 실천 서약서</div>
+                    <div>단주 이행 서약서 (필요시 제공)</div>
+                    <div>재범방지 사후지원 참여 동의서</div>
                     <div className="add" data-tag="B 추가">
-                      PAI(성격평가, 또는 TCI) 온라인 검사
-                    </div>
-                    <div className="add" data-tag="B 추가">
-                      KISD(성일탈) 온라인 검사
+                      PAI 성격평가검사(또는 TCI) 결과자료
                     </div>
                     <div className="add" data-tag="B 추가">
-                      임상심리사 재범 가능성 평가 소견서
+                      KISD 검사 결과자료
                     </div>
                     <div className="add" data-tag="C 추가">
-                      성범죄 재범방지 심화 교육 수료증
+                      K-SORAS-G 기반 맞춤 면담 자료
                     </div>
-                    <div className="add" data-tag="C 추가">
-                      인지행동치료(CBT) 심화 양식
-                    </div>
-                    <div className="add" data-tag="C 추가">
-                      성범죄 재범가능성 평가 면담(K-SORAS-G)
+                    <div className="add" data-tag="C 심화">
+                      재범가능성 심층 의견서
                     </div>
                   </div>
                   <div className="tnote">과정별 결과자료는 교육 참여와 재범방지 노력을 정리하여 제출용 참고자료로 활용할 수 있도록 제공합니다.</div>
@@ -992,8 +993,8 @@ const ProgramOverviewPage: React.FC = () => {
                     <b>05</b>
                     <div>
                       <small>STEP 05</small>
-                      <span>Zoom 성범죄 심화교육 진행</span>
-                      <em>실시간 화상 · K-SORAS-G 면담</em>
+                      <span>온라인 성범죄 집중교육 진행</span>
+                      <em>Zoom or 전화 · 맞춤 면담</em>
                     </div>
                   </li>
                   <li>
@@ -1007,7 +1008,7 @@ const ProgramOverviewPage: React.FC = () => {
                     <b>07</b>
                     <div>
                       <small>STEP 07</small>
-                      <span>교육 종료 및 자료 제출</span>
+                      <span>교육 종료 및 자료 발급</span>
                     </div>
                   </li>
                 </ul>
@@ -1037,7 +1038,7 @@ const ProgramOverviewPage: React.FC = () => {
                   </div>
                   <div className="y">
                     <small>진행 방식</small>
-                    <b>온라인 · Zoom · 대면</b>
+                    <b>온라인 + 대면 · 비대면</b>
                   </div>
                   <div className="y">
                     <small>비용</small>
@@ -1053,7 +1054,7 @@ const ProgramOverviewPage: React.FC = () => {
                   </h5>
                   <div className="chk">
                     <div>C 어드밴스드과정 전체 (기본 포함)</div>
-                    <div className="add opt">대표원장 1:1 개인상담 (Zoom 또는 대면)</div>
+                    <div className="add opt">대표원장 1:1 개인상담 (대면 또는 비대면 Zoom · 전화)</div>
                     <div className="add opt">추가 심리검사 (MMPI · 교류분석 등)</div>
                     <div className="add opt">반성문 · 탄원 관련 자료 작성 지도</div>
                     <div className="add opt">가족 상담 · 양육자 교육</div>
@@ -1207,7 +1208,7 @@ const ProgramOverviewPage: React.FC = () => {
                 <br />
                 어떤 과정을 선택해야 할지 고민되시나요?
               </h3>
-              <p>심리검사와 심화교육의 필요 여부, 제공자료의 차이를 확인하고 현재 상황에 맞는 과정을 선택해 보세요.</p>
+              <p>심리검사와 집중교육의 필요 여부, 제공자료의 차이를 확인하고 현재 상황에 맞는 과정을 선택해 보세요.</p>
             </div>
             <a href="tel:050713515463" className="btn">
               <span className="arr">상담신청하기 0507-1351-5463 </span>
@@ -1237,7 +1238,7 @@ const ProgramOverviewPage: React.FC = () => {
               <div>
                 <small>EDUCATION COMPLETION</small>
                 <h5>교육 이수자료</h5>
-                <p>성범죄 재범방지교육 수료증, 준법정신 강화교육 수료증, 반성⁠·⁠성찰 행동변화교육 수료증 및 교육 소감문을 제공합니다.</p>
+                <p>성범죄 재범방지교육 수료증, 준법·책임의식 강화교육 수료증, 반성⁠·⁠성찰 행동변화교육 수료증 및 교육 소감문을 제공합니다.</p>
               </div>
             </div>
             <div className="card hv pc">
@@ -1250,7 +1251,7 @@ const ProgramOverviewPage: React.FC = () => {
               <div>
                 <small>BEHAVIOR CHANGE</small>
                 <h5>재범방지 실천자료</h5>
-                <p>CBT 기초 양식, 재범방지 실천계획, 반성⁠·⁠성찰 행동변화교육 문답자료, 성범죄 근절 및 준법 관련 서약자료를 작성합니다.</p>
+                <p>CBT 기본 자기점검지, 재범방지 행동변화 계획서, 반성⁠·⁠성찰 행동변화교육 문답자료, 성범죄 영구단절 확약서 · 준법생활 실천 서약서 등 서약자료를 작성합니다.</p>
               </div>
             </div>
             <div className="card hv pc">
@@ -1275,8 +1276,8 @@ const ProgramOverviewPage: React.FC = () => {
               </div>
               <div>
                 <small>INTENSIVE EDUCATION</small>
-                <h5>심화교육 및 평가면담 자료</h5>
-                <p>C 과정에는 실시간 Zoom 심화교육, K-SORAS-G 평가면담과 심화교육 수료자료가 포함됩니다.</p>
+                <h5>집중교육 및 맞춤 면담 자료</h5>
+                <p>C 과정에는 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담과 집중교육 수료자료가 포함됩니다.</p>
               </div>
             </div>
           </div>
@@ -1295,7 +1296,7 @@ const ProgramOverviewPage: React.FC = () => {
             <br />
             <em>자주 묻는 질문</em>
           </h2>
-          <p className="lead">교육 대상, 과정 선택, 심리검사와 평가면담, 결과자료에 관한 주요 내용을 확인하세요.</p>
+          <p className="lead">교육 대상, 과정 선택, 심리검사와 맞춤 면담, 결과자료에 관한 주요 내용을 확인하세요.</p>
           <div className="fl">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = !!openFaqs[idx];

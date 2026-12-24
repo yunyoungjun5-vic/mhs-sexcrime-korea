@@ -29,8 +29,8 @@ const FAQ_ITEMS = [
     a: '교육 참여 내용과 소감문 · CBT 등 작성 자료, PAI(또는 TCI) & KISD 검사 결과를 전문가가 종합적으로 검토하여 재범 가능성에 대한 평가 소견서를 작성합니다.',
   },
   {
-    q: 'B 과정에 Zoom 심화교육도 포함되나요?',
-    a: 'B 코어과정에는 실시간 Zoom 심화교육과 K-SORAS-G 평가면담이 포함되지 않습니다. 해당 내용은 C 어드밴스드과정에 포함되어 있습니다.',
+    q: 'B 과정에 실시간 온라인 집중교육도 포함되나요?',
+    a: 'B 코어과정에는 실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G 기반 맞춤 면담이 포함되지 않습니다. 해당 내용은 C 어드밴스드과정에 포함되어 있습니다.',
   },
   {
     q: '수료증과 평가 소견서는 언제 받을 수 있나요?',
@@ -131,7 +131,7 @@ const ProgramBPage: React.FC = () => {
                 </div>
                 <div>
                   <dt>교육 구성</dt>
-                  <dd>재범방지 · 준법정신 · 반성·성찰 행동변화교육</dd>
+                  <dd>재범방지 · 준법·책임의식 · 반성·성찰 행동변화교육</dd>
                 </div>
                 <div>
                   <dt>심리검사</dt>
@@ -204,7 +204,7 @@ const ProgramBPage: React.FC = () => {
               성범죄 또는 디지털성범죄와 관련해 <b>재범방지교육과 전문 심리검사, 전문가 평가를 함께 준비</b>하는 과정입니다.
             </p>
             <p>
-              성범죄 재범방지교육, 준법정신 강화교육, 반성·성찰 행동변화교육을 이수한 뒤 <b>PAI 성격평가검사(또는 TCI)와 KISD 검사</b>를 실시합니다. 교육 참여 내용과 작성 자료, 심리검사 결과를 바탕으로 전문가가 종합적으로 검토하여 <b>재범 가능성 평가 소견서</b>를 작성합니다.
+              성범죄 재범방지교육, 준법·책임의식 강화교육, 반성·성찰 행동변화교육을 이수한 뒤 <b>PAI 성격평가검사(또는 TCI)와 KISD 검사</b>를 실시합니다. 교육 참여 내용과 작성 자료, 심리검사 결과를 바탕으로 전문가가 종합적으로 검토하여 <b>재범 가능성 평가 소견서</b>를 작성합니다.
             </p>
           </div>
 
@@ -222,12 +222,12 @@ const ProgramBPage: React.FC = () => {
                 <tr>
                   <td>온라인 교육</td>
                   <td>
-                    <b>성범죄 재범방지 · 준법정신 강화 · 반성·성찰 행동변화</b>
+                    <b>성범죄 재범방지 · 준법·책임의식 강화 · 반성·성찰 행동변화</b>
                   </td>
                 </tr>
                 <tr className="hl">
                   <td>CBT 재범방지 실천자료</td>
-                  <td className="in">포함</td>
+                  <td className="in">기본 자기점검지 · 재범방지 행동변화 계획서 포함</td>
                 </tr>
                 <tr className="hl">
                   <td>심리검사 2종</td>
@@ -252,8 +252,8 @@ const ProgramBPage: React.FC = () => {
                   </td>
                 </tr>
                 <tr>
-                  <td>Zoom 심화교육 · K-SORAS-G 면담</td>
-                  <td className="no">미포함</td>
+                  <td>실시간 온라인 집중교육 · K-SORAS-G 기반 맞춤 면담</td>
+                  <td className="no">미포함 (C 어드밴스드과정부터)</td>
                 </tr>
                 <tr>
                   <td>교육 비용</td>
@@ -303,7 +303,7 @@ const ProgramBPage: React.FC = () => {
             </div>
             <div className="cls">
               <h6>과정 구분 안내</h6>
-              B 코어과정에는 실시간 Zoom 심화교육과 K-SORAS-G 평가면담이 포함되지 않습니다. 해당 내용은 <em>C 어드밴스드과정</em>에 포함됩니다.
+              B 코어과정에는 인지행동치료(CBT) 심층 자기점검지, 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담이 포함되지 않습니다. 해당 내용은 <em>C 어드밴스드과정</em>에 포함됩니다.
             </div>
           </div>
         </div>
@@ -402,7 +402,7 @@ const ProgramBPage: React.FC = () => {
                   <span className="pl">▶</span>성범죄 재범방지교육<span className="st">수강 완료</span>
                 </div>
                 <div className="dn">
-                  <span className="pl">▶</span>준법정신 강화교육<span className="st">수강 완료</span>
+                  <span className="pl">▶</span>준법·책임의식 강화교육<span className="st">수강 완료</span>
                 </div>
                 <div className="dn">
                   <span className="pl">▶</span>반성·성찰 행동변화교육<span className="st">수강 완료</span>
@@ -523,7 +523,7 @@ const ProgramBPage: React.FC = () => {
             <div className="nd n2">
               <small>EDU 02</small>
               <b>
-                준법정신
+                준법·책임의식
                 <br />
                 강화교육
               </b>
@@ -609,7 +609,7 @@ const ProgramBPage: React.FC = () => {
               <div className="top">
                 <small>EDU 02</small>
                 <h4>
-                  준법정신
+                  준법·책임의식
                   <br />
                   강화교육
                 </h4>
@@ -720,10 +720,10 @@ const ProgramBPage: React.FC = () => {
           <p>B 코어과정의 결과 자료는 네 가지를 함께 보여줍니다.</p>
           <div className="lines">
             <div>
-              <b>교육</b>재범방지 · 준법정신 · 반성·성찰 행동변화교육을 이수했다는 기록
+              <b>교육</b>재범방지 · 준법·책임의식 · 반성·성찰 행동변화교육을 이수했다는 기록
             </div>
             <div>
-              <b>실천</b>위험 상황과 대처 방법을 직접 적은 CBT 실천 계획
+              <b>실천</b>CBT 기본 자기점검지와 재범방지 행동변화 계획서
             </div>
             <div>
               <b>검사</b>PAI(또는 TCI) &amp; KISD 검사로 확인한 나의 심리적 특성
@@ -762,7 +762,7 @@ const ProgramBPage: React.FC = () => {
               </h6>
               <div className="chk">
                 <div>성범죄 재범방지교육 수료증 1부</div>
-                <div>준법정신 강화교육 수료증 1부</div>
+                <div>준법·책임의식 강화교육 수료증 1부</div>
                 <div>반성·성찰 행동변화교육 수료증 1부</div>
               </div>
             </div>
@@ -772,9 +772,9 @@ const ProgramBPage: React.FC = () => {
               </h6>
               <div className="chk">
                 <div>성범죄 재범방지교육 소감문 1부</div>
-                <div>준법정신 강화교육 소감문 1부</div>
-                <div>인지행동치료(CBT) 기초 양식 1부</div>
-                <div>인지행동치료(CBT) 재범방지 실천계획 1부</div>
+                <div>준법·책임의식 강화교육 이수 소감문 1부</div>
+                <div>인지행동치료(CBT) 기본 자기점검지 1부</div>
+                <div>인지행동치료(CBT) 기반 재범방지 행동변화 계획서 1부</div>
                 <div>반성·성찰 행동변화교육 문답자료 1부</div>
               </div>
             </div>
@@ -783,14 +783,14 @@ const ProgramBPage: React.FC = () => {
                 C. 재범방지 서약 및 후속관리<i>4종</i>
               </h6>
               <div className="chk">
-                <div>성범죄 근절 서약서 1부</div>
-                <div>준법서약서 1부</div>
+                <div>성범죄 영구단절 확약서 1부</div>
+                <div>준법생활 실천 서약서 1부</div>
                 <div className="sel">
                   <span>
-                    금주서약서 1부<small>필요 시 선택적으로 제공</small>
+                    단주 이행 서약서 1부<small>필요 시 선택적으로 제공</small>
                   </span>
                 </div>
-                <div>성범죄 재범방지 후속관리 동의서 1부</div>
+                <div>재범방지 사후지원 참여 동의서 1부</div>
               </div>
             </div>
             <div className="mgrp">
@@ -816,7 +816,7 @@ const ProgramBPage: React.FC = () => {
               </div>
             </div>
             <div className="mnote">
-              실시간 Zoom 심화교육과 K-SORAS-G 평가 면담, 심층 의견서가 필요하다면 C 어드밴스드과정을 선택해 주세요.
+              실시간 온라인 집중교육(Zoom or 전화)과 K-SORAS-G 기반 맞춤 면담, 재범가능성 심층 의견서가 필요하다면 C 어드밴스드과정을 선택해 주세요.
             </div>
           </div>
         </div>
@@ -860,7 +860,7 @@ const ProgramBPage: React.FC = () => {
                   수료증 발급신청
                   <br />및 문답 작성
                 </h5>
-                <p>소감문 · CBT 양식</p>
+                <p>소감문 · CBT 기본 자기점검지</p>
               </div>
             </div>
             <div className="st b">
@@ -911,9 +911,9 @@ const ProgramBPage: React.FC = () => {
               <tr>
                 <th>STEP 01</th>
                 <td>
-                  <b className="b-dk">홈페이지 회원가입 후 결제</b>
+                  <b className="b-dk">전화 상담 신청 후 프로그램 선택</b>
                   <br />
-                  결제 후 바로 교육을 시작할 수 있도록, 결제 전에 반드시 홈페이지 회원가입(로그인)을 먼저 진행해 주세요.
+                  먼저 0507-1351-5463로 전화 상담을 신청해 주세요. 상담을 통해 현재 상황과 필요한 준비 범위를 확인한 뒤 알맞은 프로그램을 선택하고 결제를 진행합니다.
                 </td>
               </tr>
               <tr>
@@ -925,10 +925,6 @@ const ProgramBPage: React.FC = () => {
                   <br />
                   <b className="b-dk">농협 741011-56-147395 · 예금주 윤영준</b>
                 </td>
-              </tr>
-              <tr>
-                <th>전화 문의</th>
-                <td>결제나 과정 선택이 어려우시면 0507-1351-5463로 상담 후 안내받으실 수 있습니다.</td>
               </tr>
               <tr>
                 <th>심리검사 안내</th>
@@ -949,148 +945,205 @@ const ProgramBPage: React.FC = () => {
               <br />
               <em>재범방지교육 과정 비교</em>
             </h2>
-            <p className="lead">온라인 교육 · 심리검사 · 전문가 평가와 심화교육 포함 여부를 비교해 보세요.</p>
+            <p className="lead">온라인 교육 · 심리검사 · 전문가 평가와 집중교육 포함 여부를 비교해 보세요.</p>
           </div>
           <p className="ctm">모바일에서는 표를 좌우로 밀어 전체 내용을 확인할 수 있습니다.</p>
           <div className="ctw">
-            <table className="ct">
+            <table className="cv">
               <thead>
                 <tr>
-                  <th>구분</th>
+                  <th className="lb">구성 항목</th>
                   <th>
-                    A<small>베이직</small>
+                    <div className="hd">
+                      <b>A</b>
+                      <span>베이직</span>
+                      <small>200,000원</small>
+                    </div>
                   </th>
                   <th className="on">
-                    B<small>코어</small>
+                    <div className="hd">
+                      <em>현재 과정</em>
+                      <b>B</b>
+                      <span>코어</span>
+                      <small>320,000원</small>
+                    </div>
                   </th>
                   <th>
-                    C<small>어드밴스드</small>
+                    <div className="hd">
+                      <b>C</b>
+                      <span>어드밴스드</span>
+                      <small>500,000원</small>
+                    </div>
                   </th>
                 </tr>
               </thead>
               <tbody>
+                <tr className="gp">
+                  <th colSpan={4}>
+                    <span>온라인 교육</span>
+                  </th>
+                </tr>
                 <tr>
-                  <td>성범죄 재범방지교육</td>
+                  <th>성범죄 재범방지교육</th>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                   <td className="on">
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                 </tr>
                 <tr>
-                  <td>준법정신 강화교육</td>
+                  <th>준법·책임의식 강화교육</th>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                   <td className="on">
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                 </tr>
                 <tr>
-                  <td>반성·성찰 행동변화교육</td>
+                  <th>반성·성찰 행동변화교육</th>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                   <td className="on">
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
+                  </td>
+                </tr>
+                <tr className="gp">
+                  <th colSpan={4}>
+                    <span>재범방지 실천자료</span>
+                  </th>
+                </tr>
+                <tr>
+                  <th>인지행동치료(CBT) 기반 재범방지 행동변화 계획서</th>
+                  <td>
+                    <i className="ok" />
+                  </td>
+                  <td className="on">
+                    <i className="ok" />
+                  </td>
+                  <td>
+                    <i className="ok" />
                   </td>
                 </tr>
                 <tr>
-                  <td>CBT 재범방지 실천계획</td>
+                  <th>인지행동치료(CBT) 심층 자기점검지</th>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="no" />
                   </td>
                   <td className="on">
-                    <span className="y">✓ 포함</span>
+                    <i className="no" />
                   </td>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
+                  </td>
+                </tr>
+                <tr className="gp">
+                  <th colSpan={4}>
+                    <span>심리평가 · 전문가 소견</span>
+                  </th>
+                </tr>
+                <tr>
+                  <th>PAI 성격평가검사 (또는 TCI)</th>
+                  <td>
+                    <i className="no" />
+                  </td>
+                  <td className="on">
+                    <i className="ok" />
+                  </td>
+                  <td>
+                    <i className="ok" />
                   </td>
                 </tr>
                 <tr>
-                  <td>PAI 성격평가검사 (또는 TCI)</td>
+                  <th>KISD 성일탈검사</th>
                   <td>
-                    <span className="n">—</span>
+                    <i className="no" />
                   </td>
                   <td className="on">
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                 </tr>
                 <tr>
-                  <td>KISD 검사</td>
+                  <th>전문가 소견서 · 의견서</th>
                   <td>
-                    <span className="n">—</span>
+                    <i className="no" />
                   </td>
                   <td className="on">
-                    <span className="y">✓ 포함</span>
+                    <span className="tx">평가 소견서</span>
                   </td>
                   <td>
-                    <span className="y">✓ 포함</span>
+                    <span className="tx">심층 의견서</span>
+                  </td>
+                </tr>
+                <tr className="gp">
+                  <th colSpan={4}>
+                    <span>집중교육 · 맞춤 면담</span>
+                  </th>
+                </tr>
+                <tr>
+                  <th>실시간 온라인 집중교육(Zoom or 전화)</th>
+                  <td>
+                    <i className="no" />
+                  </td>
+                  <td className="on">
+                    <i className="no" />
+                  </td>
+                  <td>
+                    <i className="ok" />
                   </td>
                 </tr>
                 <tr>
-                  <td>평가 소견서</td>
+                  <th>K-SORAS-G 기반 맞춤 면담</th>
                   <td>
-                    <span className="n">—</span>
+                    <i className="no" />
                   </td>
                   <td className="on">
-                    <span className="y">✓ 포함</span>
+                    <i className="no" />
                   </td>
                   <td>
-                    <span className="y">✓ 포함</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>CBT 심화 작성자료</td>
-                  <td>
-                    <span className="n">—</span>
-                  </td>
-                  <td className="on">
-                    <span className="n">—</span>
-                  </td>
-                  <td>
-                    <span className="y">✓ 포함</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>실시간 Zoom 심화교육</td>
-                  <td>
-                    <span className="n">—</span>
-                  </td>
-                  <td className="on">
-                    <span className="n">—</span>
-                  </td>
-                  <td>
-                    <span className="y">✓ 포함</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>K-SORAS-G 평가면담</td>
-                  <td>
-                    <span className="n">—</span>
-                  </td>
-                  <td className="on">
-                    <span className="n">—</span>
-                  </td>
-                  <td>
-                    <span className="y">✓ 포함</span>
+                    <i className="ok" />
                   </td>
                 </tr>
               </tbody>
+              <tfoot>
+                <tr>
+                  <th>수료 후 제공 자료</th>
+                  <td>
+                    <strong>12종</strong>
+                  </td>
+                  <td className="on">
+                    <strong>15종</strong>
+                  </td>
+                  <td>
+                    <strong>18종</strong>
+                  </td>
+                </tr>
+              </tfoot>
             </table>
+          </div>
+          <div className="cvl">
+            <span>
+              <i className="ok" />
+              포함
+            </span>
+            <span>
+              <i className="no" />
+              미포함
+            </span>
           </div>
 
           <h3 className="subh">과정별 핵심 차이</h3>
@@ -1105,7 +1158,7 @@ const ProgramBPage: React.FC = () => {
             </div>
             <div>
               <b>C 어드밴스드</b>
-              <span>B 구성에 CBT 심화 양식, 실시간 Zoom 심화교육, K-SORAS-G 평가면담과 심층 의견서가 추가됩니다.</span>
+              <span>B 구성에 인지행동치료(CBT) 심층 자기점검지, 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담과 심층 의견서가 추가됩니다.</span>
             </div>
             <div className="s">
               <b>S 스페셜 케어</b>
@@ -1123,7 +1176,7 @@ const ProgramBPage: React.FC = () => {
               <div className="pr">200,000원</div>
               <ul>
                 <li>온라인 교육 3종</li>
-                <li>CBT 기초 양식 · 실천 계획서</li>
+                <li>CBT 기본 자기점검지 · 재범방지 행동변화 계획서</li>
                 <li>수료 자료 12종</li>
                 <li className="x">심리검사</li>
                 <li className="x">평가 소견서</li>
@@ -1139,7 +1192,7 @@ const ProgramBPage: React.FC = () => {
                 <li>PAI(또는 TCI) &amp; KISD 온라인 심리검사</li>
                 <li>재범 가능성 평가 소견서</li>
                 <li>수료 자료 15종</li>
-                <li className="x">Zoom 심화교육</li>
+                <li className="x">온라인 집중교육</li>
               </ul>
             </div>
             <div className="cm">
@@ -1148,8 +1201,8 @@ const ProgramBPage: React.FC = () => {
               <div className="pr">500,000원</div>
               <ul>
                 <li>B 과정 전체</li>
-                <li>Zoom 실시간 심화교육</li>
-                <li>K-SORAS-G 평가 면담</li>
+                <li>실시간 온라인 집중교육(Zoom or 전화)</li>
+                <li>K-SORAS-G 기반 맞춤 면담</li>
                 <li>심층 의견서 · 수료 자료 18종</li>
               </ul>
               <Link to="/program/c">C 과정 자세히 보기 →</Link>

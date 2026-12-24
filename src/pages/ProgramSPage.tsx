@@ -409,7 +409,7 @@ const ProgramSPage: React.FC = () => {
               <ul>
                 <li>온라인 교육 3종</li>
                 <li>PAI(또는 TCI) · KISD 검사</li>
-                <li>CBT 기초 · 심화 양식</li>
+                <li>CBT 기본 · 심층 자기점검지</li>
                 <li>실시간 Zoom 심화교육</li>
                 <li>K-SORAS-G 평가면담</li>
                 <li>심층 의견서</li>
@@ -539,7 +539,7 @@ const ProgramSPage: React.FC = () => {
                 <li>성범죄 재범방지 교육 이수 확인서</li>
                 <li>성인지 감수성 교육 이수 확인서</li>
                 <li>성인지 왜곡 교정 교육 이수 확인서</li>
-                <li>준법정신 강화교육 이수 확인서</li>
+                <li>준법·책임의식 강화교육 이수 확인서</li>
                 <li className="pm">
                   양육자 교육 이수 확인서<small>가족 교육 진행 시</small>
                 </li>
@@ -622,7 +622,13 @@ const ProgramSPage: React.FC = () => {
       <section className="sec">
         <div className="wrap">
           <div className="dir2">
-            <div className="ph">대표원장 사진 영역</div>
+            <div className="ph">
+              <img
+                src="https://res.cloudinary.com/dxjz9ksjg/image/upload/v1776971435/be1df2d6-1459-41c0-9573-25ead7c90602_wuzimg.png"
+                alt="대표원장 윤영준"
+                referrerPolicy="no-referrer"
+              />
+            </div>
             <div>
               <span className="eyebrow eyebrow-gold">From the Director</span>
               <h2 className="h2">
@@ -779,7 +785,7 @@ const ProgramSPage: React.FC = () => {
             <div>
               <b>C 어드밴스드</b>
               <span>
-                B 구성에 CBT 심화 양식, 실시간 Zoom 심화교육, K-SORAS-G 평가면담과 심층 의견서가 추가됩니다.
+                B 구성에 인지행동치료(CBT) 심층 자기점검지, 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담과 심층 의견서가 추가됩니다.
               </span>
             </div>
             <div className="s">
@@ -797,8 +803,10 @@ const ProgramSPage: React.FC = () => {
               <div className="pr">200,000원</div>
               <ul>
                 <li>온라인 교육 3종</li>
-                <li>CBT 기초 양식 · 실천 계획서</li>
+                <li>CBT 기본 자기점검지 · 재범방지 행동변화 계획서</li>
                 <li>수료 자료 12종</li>
+                <li className="x">심리검사</li>
+                <li className="x">평가 소견서</li>
               </ul>
               <Link to="/program/a">A 과정 자세히 보기 →</Link>
             </div>
@@ -808,9 +816,10 @@ const ProgramSPage: React.FC = () => {
               <div className="pr">320,000원</div>
               <ul>
                 <li>A 과정 전체</li>
-                <li>PAI(또는 TCI) &amp; KISD 심리검사</li>
+                <li>PAI(또는 TCI) &amp; KISD 온라인 심리검사</li>
                 <li>재범 가능성 평가 소견서</li>
                 <li>수료 자료 15종</li>
+                <li className="x">온라인 집중교육</li>
               </ul>
               <Link to="/program/b">B 과정 자세히 보기 →</Link>
             </div>
@@ -820,8 +829,8 @@ const ProgramSPage: React.FC = () => {
               <div className="pr">500,000원</div>
               <ul>
                 <li>B 과정 전체</li>
-                <li>Zoom 실시간 심화교육</li>
-                <li>K-SORAS-G 평가 면담</li>
+                <li>실시간 온라인 집중교육(Zoom or 전화)</li>
+                <li>K-SORAS-G 기반 맞춤 면담</li>
                 <li>심층 의견서 · 수료 자료 18종</li>
               </ul>
               <Link to="/program/c">C 과정 자세히 보기 →</Link>

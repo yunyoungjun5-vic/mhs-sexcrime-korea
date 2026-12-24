@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C 어드밴스드과정 | 성범죄 재범방지교육·양형자료 지원센터 MHS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --g:#16a36b; --g2:#0f8a59; --gl:#e8f7f0; --gl2:#d3f0e3;
+  --dk:#0b3d2c; --dk2:#072a1f; --ink:#111827; --sub:#4b5563; --mut:#9ca3af;
+  --line:#e5e7eb; --bg:#f6f8f7; --r:18px; --gold:#c9a24a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.65;word-break:keep-all;background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.narrow{max-width:860px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--g);text-transform:uppercase;margin-bottom:14px}
+.h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.32;letter-spacing:-.02em}
+.h2 em{font-style:normal;color:var(--g)}
+.lead{margin-top:14px;color:var(--sub);font-size:16.5px}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:12px;font-weight:700;font-size:15px;transition:.2s;cursor:pointer;border:0;font-family:inherit}
+.btn-g{background:var(--g);color:#fff}.btn-g:hover{background:var(--g2)}
+.btn-dk{background:var(--dk);color:#fff}.btn-dk:hover{background:var(--dk2)}
+.btn-o{background:#fee500;color:#191919}.btn-o:hover{filter:brightness(.96)}
+.btn-wl{background:#fff;color:var(--dk);border:1px solid var(--line)}.btn-wl:hover{border-color:var(--g);color:var(--g)}
+
+/* sub top */
+.subtop{background:linear-gradient(180deg,var(--bg),#fff);padding:34px 0 0}
+.crumb{font-size:13px;color:var(--mut)}
+.crumb b{color:var(--dk)}
+
+/* product top */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:26px 0 70px}
+.thumb{position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#1d6b4d 0%,var(--dk) 55%,var(--dk2) 100%);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -30px rgba(11,61,44,.6)}
+.thumb:before{content:"";position:absolute;right:-90px;bottom:-90px;width:360px;height:360px;border-radius:50%;border:2px solid rgba(52,211,153,.25)}
+.thumb:after{content:"";position:absolute;right:-30px;bottom:-30px;width:240px;height:240px;border-radius:50%;background:rgba(52,211,153,.12)}
+.thumb .t1{font-size:13px;letter-spacing:.2em;color:#86efc0;font-weight:700}
+.thumb .t2{margin-top:14px;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.3}
+.thumb .tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+.thumb .tags span{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(52,211,153,.16);color:#a7f3d0;border:1px solid rgba(52,211,153,.35)}
+.thumb .big{position:relative;z-index:1;display:flex;align-items:flex-end;gap:16px}
+.thumb .big b{font-size:clamp(110px,13vw,170px);line-height:.8;font-weight:900;color:#34d399;letter-spacing:-.04em}
+.thumb .big span{font-size:22px;font-weight:800;line-height:1.25;padding-bottom:8px}
+.thumb .big span small{display:block;font-size:12px;letter-spacing:.2em;color:#a7e3c8;font-weight:600}
+.thumb .chip{position:absolute;top:36px;right:36px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.pinfo .cat{font-size:13px;color:var(--g);font-weight:700}
+.pinfo h1{margin-top:8px;font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.pinfo .desc{margin-top:10px;color:var(--sub);font-size:15px}
+.price{margin-top:22px;padding:20px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+.price b{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.price span{font-size:14px;color:var(--sub)}
+.spec{margin-top:6px}
+.spec div{display:grid;grid-template-columns:110px 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.spec dt{color:var(--mut)}
+.spec dd{color:var(--ink);font-weight:600}
+.spec dd em{font-style:normal;color:var(--g)}
+.total{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:14.5px}
+.total b{font-size:22px;color:var(--g)}
+.acts{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .btn{width:100%}
+.acts .full{grid-column:1/-1}
+.tel{margin-top:12px;text-align:center;font-size:13.5px;color:var(--sub)}
+.tel a{color:var(--dk);font-weight:700}
+@media(max-width:900px){.prod{grid-template-columns:1fr;gap:30px}}
+@media(max-width:560px){.thumb{padding:28px}.thumb .chip{position:static;align-self:flex-start;margin-bottom:14px}}
+
+/* tab nav */
+.tnav{position:sticky;top:0;z-index:40;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tnav .wrap{display:flex;overflow-x:auto}
+.tnav a{flex:1;min-width:110px;text-align:center;padding:17px 10px;font-size:15px;font-weight:600;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap}
+.tnav a.on{color:var(--dk);border-color:var(--g);font-weight:800}
+
+/* info table */
+.sec{padding:90px 0}
+.tbl{margin-top:34px;border-top:2px solid var(--ink);width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{width:170px;background:var(--bg);font-weight:700;color:var(--dk)}
+.tbl td{color:var(--sub)}
+.tbl tr.hl th{background:var(--gl)}
+.tbl tr.hl td{background:#f4fbf7;color:var(--dk);font-weight:600}
+.tbl .bd{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#fff;vertical-align:1px}
+.tbl .no{color:var(--mut)}
+@media(max-width:600px){.tbl th{width:110px;padding:13px 12px}.tbl td{padding:13px 12px}}
+
+
+/* overview additions (A와 동일) */
+.intro{margin-top:26px;padding:24px 0;border-top:2px solid var(--dk);border-bottom:1px solid var(--line);font-size:15.5px;color:var(--sub);display:grid;gap:10px}
+.intro b{color:var(--dk)}
+.ov{margin-top:30px;width:100%;border-collapse:collapse;border-top:2px solid var(--dk);font-size:14.5px}
+.ov td{padding:15px 18px;border-bottom:1px solid var(--line)}
+.ov td:first-child{width:50%;background:var(--bg);font-weight:700;color:var(--ink);border-right:1px solid var(--line)}
+.ov .in{color:var(--g);font-weight:800}
+.ov tr.hl td:last-child{background:var(--gl)}
+.ov .no{color:var(--mut)}
+.ov .bd{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#fff;vertical-align:1px}
+.ov tr.sub td:first-child{padding-left:34px;font-weight:600;color:var(--sub);position:relative}
+.ov tr.sub td:first-child:before{content:"";position:absolute;left:18px;top:50%;width:8px;height:1px;background:var(--mut)}
+.ov tr.sub td:last-child{background:#fff;padding-left:40px;position:relative;font-size:14px;font-weight:600;color:var(--dk)}
+.ov tr.sub td:last-child:before{content:"";position:absolute;left:20px;top:0;height:50%;width:10px;border-left:1.5px solid #8fd3b4;border-bottom:1.5px solid #8fd3b4;border-bottom-left-radius:4px}
+.ov tr.sub td:last-child:after{content:"";position:absolute;left:20px;top:50%;bottom:0;border-left:1.5px solid #8fd3b4}
+.ov tr.sub.last td:last-child:after{display:none}
+.ov tr.sub td{border-bottom:1px dashed var(--line)}
+.ov tr.sub.last td{border-bottom:1px solid var(--line)}
+.ov tr.sub .in{color:var(--dk)}
+.ov .or{display:inline-block;margin:0 4px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.ov .pick{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--g);color:var(--g);vertical-align:1px}
+.rec{margin-top:30px;list-style:none;border-top:1px solid var(--line)}
+.rec li{display:flex;gap:18px;align-items:center;padding:17px 6px;border-bottom:1px solid var(--line);font-size:15px}
+.rec li b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gl);color:var(--g);font-size:13px;display:grid;place-items:center}
+.feat{margin-top:30px;padding:26px 28px;border-radius:16px;background:var(--gl);border:1px solid var(--gl2);font-size:15px;color:var(--dk);line-height:1.8}
+.cls{margin-top:18px;padding:20px 24px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--sub)}
+.cls h6{font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.cls em{font-style:normal;color:var(--g);font-weight:700}
+.blk{margin-top:80px}
+@media(max-width:600px){.ov td{padding:13px 12px}.feat{padding:22px 20px}}
+
+/* hero banner */
+.banner{background:radial-gradient(90% 120% at 50% 0%,#1d6b4d 0%,var(--dk) 50%,var(--dk2) 100%);color:#fff;text-align:center;padding:110px 0 120px;position:relative;overflow:hidden}
+.banner:before{content:"C";position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);font-size:520px;font-weight:900;color:rgba(255,255,255,.035);line-height:1}
+.banner .wrap{position:relative}
+.banner .tg{display:inline-block;padding:7px 16px;border-radius:999px;border:1px solid rgba(134,239,192,.5);color:#86efc0;font-size:13px;font-weight:700;letter-spacing:.14em}
+.banner h2{margin-top:24px;font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.25;letter-spacing:-.03em}
+.banner h2 em{font-style:normal;color:#34d399}
+.banner p{margin-top:20px;color:#c6e6d7;font-size:17px}
+.banner .kpis{margin:50px auto 0;max-width:880px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:16px;overflow:hidden}
+.banner .kpis div{background:rgba(7,42,31,.7);padding:24px 10px}
+.banner .kpis b{display:block;font-size:30px;font-weight:800;color:#fff}
+.banner .kpis small{font-size:13px;color:#a7e3c8}
+@media(max-width:600px){.banner .kpis{grid-template-columns:1fr 1fr}}
+
+/* features */
+.fg{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fc{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:30px 28px;border-radius:20px;background:#fff;border:1px solid var(--line);transition:.25s}
+.fc:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(22,163,107,.5)}
+.fc .n{flex:none;font-size:44px;font-weight:900;color:var(--g);line-height:1;letter-spacing:-.04em}
+.fc small{font-size:13px;color:var(--sub);font-weight:600}
+.fc h4{margin-top:4px;font-size:20px;font-weight:800;color:var(--dk)}
+.fc.new{background:linear-gradient(140deg,var(--gl),#fff);border-color:var(--gl2)}
+.fc.new h4:after{content:attr(data-tag);display:inline-block;margin-left:8px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#fff;vertical-align:3px}
+@media(max-width:860px){.fg{grid-template-columns:1fr}.fc{flex-direction:row;align-items:center;gap:20px;padding:24px 22px}}
+
+/* anytime */
+.any{background:var(--bg)}
+.anyg{margin-top:50px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.device{background:#fff;border-radius:24px;border:1px solid var(--line);padding:28px;box-shadow:0 24px 50px -30px rgba(11,61,44,.35)}
+.device .bar{display:flex;gap:6px;margin-bottom:18px}
+.device .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.lec{display:grid;gap:10px}
+.lec div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:14.5px;font-weight:600}
+.lec div .pl{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff;font-size:12px}
+.lec div.ts .pl{background:var(--dk)}
+.lec div .st{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--gl);color:var(--g);white-space:nowrap}
+.lec div.dn .st{background:var(--dk);color:#fff}
+.prog{margin-top:18px;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--g),#34d399)}
+.prog+small{display:block;margin-top:8px;font-size:12.5px;color:var(--mut);text-align:right}
+.anyl{display:grid;gap:14px}
+.anyl>div{display:flex;gap:16px;padding:20px 22px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+.anyl .n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--gl);color:var(--g);font-weight:800;display:grid;place-items:center}
+.anyl h4{font-size:17px;font-weight:800}
+.anyl p{font-size:14px;color:var(--sub);margin-top:2px}
+@media(max-width:860px){.anyg{grid-template-columns:1fr}}
+
+/* care */
+.care{background:var(--dk);color:#fff}
+.care .h2{color:#fff}
+.care .lead{color:#c6e6d7}
+.cg{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cc{border-radius:18px;padding:30px 24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:.25s}
+.cc:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.cc .no{font-size:12px;font-weight:800;letter-spacing:.16em;color:#34d399}
+.cc h4{margin-top:12px;font-size:19px;font-weight:800}
+.cc p{margin-top:8px;font-size:14px;color:#c6e6d7}
+@media(max-width:900px){.cg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cg{grid-template-columns:1fr}}
+
+/* diagram (4 nodes) */
+.dia{position:relative;margin:60px auto 0;width:min(640px,100%);aspect-ratio:1/1}
+.dia .ring{position:absolute;inset:12%;border-radius:50%;border:2px dashed var(--gl2)}
+.dia .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1d6b4d,var(--dk));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 20px 40px -18px rgba(11,61,44,.7)}
+.dia .core b{font-size:clamp(40px,7vw,58px);font-weight:900;line-height:1;color:#34d399}
+.dia .core span{font-size:clamp(12px,1.8vw,15px);font-weight:700;margin-top:6px}
+.dia .nd{position:absolute;width:23%;aspect-ratio:1/1;border-radius:50%;background:#fff;border:2px solid var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 14px 30px -18px rgba(22,163,107,.6)}
+.dia .nd small{font-size:clamp(10px,1.5vw,12px);color:var(--g);font-weight:800;letter-spacing:.08em}
+.dia .nd b{font-size:clamp(10.5px,1.7vw,14.5px);font-weight:800;line-height:1.3;margin-top:4px}
+.dia .nd.ps{background:var(--g);border-color:var(--g);color:#fff}
+.dia .nd.ps small{color:#d3f0e3}
+.dia .nd.ps2{background:var(--dk);border-color:var(--dk);color:#fff}
+.dia .nd.ps2 small{color:#86efc0}
+.dia .nd .ad{display:inline-block;margin-top:6px;font-size:clamp(9px,1.3vw,11px);font-weight:800;padding:1px 7px;border-radius:999px;background:#fff;color:var(--g)}
+.dia .n1{left:38.5%;top:0.5%;transform:none}
+.dia .n2{left:68.2%;top:14.8%;transform:none}
+.dia .n3{left:75.5%;top:47.0%;transform:none}
+.dia .n4{left:55.0%;top:72.7%;transform:none}
+.dia .n5{left:22.0%;top:72.7%;transform:none}
+.dia .n6{left:1.5%;top:47.0%;transform:none}
+.dia .n7{left:8.8%;top:14.8%;transform:none}
+
+/* message blocks */
+.msg{padding:120px 0;text-align:center;position:relative;overflow:hidden}
+.msg h3{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.38;letter-spacing:-.02em}
+.msg h3 em{font-style:normal;color:var(--g)}
+.msg p{margin-top:22px;color:var(--sub);font-size:16.5px;line-height:1.85}
+.msg.m1{background:#fff}
+.msg.m2{background:linear-gradient(180deg,#0f172a,#111827);color:#fff}
+.msg.m2 p{color:#cbd5e1}
+.msg.m2 h3 em{color:#34d399}
+.msg.m3{background:var(--bg)}
+.msg .qm{font-size:80px;line-height:.6;color:var(--gl2);font-weight:900;font-family:Georgia,serif}
+.lines{margin:40px auto 0;max-width:640px;display:grid;gap:10px;text-align:left}
+.lines div{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:15px;color:#e2e8f0}
+.lines div b{flex:none;color:#34d399;font-size:13px;font-weight:800}
+
+/* edu 3 */
+.eg{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ec{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:.25s}
+.ec:hover{border-color:var(--g);transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(22,163,107,.45)}
+.ec .top{padding:26px 26px 22px;background:var(--gl)}
+.ec .top small{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.12em}
+.ec .top h4{margin-top:8px;font-size:20px;font-weight:800;color:var(--dk)}
+.ec ul{list-style:none;padding:22px 26px 26px;display:grid;gap:9px}
+.ec li{font-size:14.5px;color:var(--sub);padding-left:18px;position:relative}
+.ec li:before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--g)}
+@media(max-width:900px){.eg{grid-template-columns:1fr}}
+
+/* assessment */
+.asm{background:linear-gradient(180deg,#fff,var(--bg))}
+.ag{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ac{position:relative;border-radius:22px;padding:34px 32px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.ac:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g)}
+.ac .lb{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--g)}
+.ac h4{margin-top:8px;font-size:22px;font-weight:800;color:var(--dk)}
+.ac h4 small{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.ac p{margin-top:12px;font-size:14.5px;color:var(--sub)}
+.ac ul{list-style:none;margin-top:16px;display:grid;gap:7px}
+.ac li{font-size:14px;color:var(--ink);padding-left:22px;position:relative}
+.ac li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/9px no-repeat}
+.ac.wide{grid-column:1/-1;background:radial-gradient(120% 140% at 0% 0%,#1d6b4d 0%,var(--dk) 55%,var(--dk2) 100%);color:#fff;border:0;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.ac.wide:before{background:#34d399}
+.ac.wide .lb{color:#34d399}
+.ac.wide h4{color:#fff}
+.ac.wide h4 small{color:#a7e3c8}
+.ac.wide p{color:#c6e6d7}
+.ac.wide li{color:#e2f5ec}
+.flow{display:grid;gap:8px}
+.flow div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14.5px;font-weight:600}
+.flow div b{flex:none;width:28px;height:28px;border-radius:8px;background:#34d399;color:var(--dk2);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+@media(max-width:860px){.ag{grid-template-columns:1fr}.ac.wide{grid-template-columns:1fr}.ac{padding:28px 24px}}
+
+/* materials */
+.mats{background:var(--bg)}
+.mbox{margin-top:46px;background:#fff;border-radius:24px;border:1px solid var(--line);padding:38px}
+.mhd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.mhd h4{font-size:20px;font-weight:800}
+.mhd h4 span{display:inline-block;margin-left:8px;font-size:14px;padding:3px 12px;border-radius:999px;background:var(--g);color:#fff;vertical-align:3px}
+.mhd p{font-size:14px;color:var(--sub)}
+.mgrp{margin-top:26px}
+.mgrp h6{font-size:14px;font-weight:800;color:var(--g);margin-bottom:12px;letter-spacing:.02em}
+.mgrp h6 i{font-style:normal;color:var(--mut);font-weight:600;margin-left:6px}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chk div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:14.5px;font-weight:600}
+.chk div:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px no-repeat}
+.chk div.sel{background:#f4f7fb}
+.chk div.add{background:var(--gl);border:1px solid var(--gl2);color:var(--dk)}
+.chk div.add:after{content:attr(data-tag);margin-left:auto;flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#fff;white-space:nowrap}
+.chk div span small{display:block;font-size:12.5px;font-weight:500;color:var(--sub);margin-top:1px}
+.mnote{margin-top:24px;font-size:13.5px;color:var(--sub);padding:14px 18px;border-left:3px solid var(--g);background:var(--gl);border-radius:0 10px 10px 0}
+@media(max-width:700px){.chk{grid-template-columns:1fr}.mbox{padding:26px 20px}}
+
+/* steps (6) */
+.steps{margin-top:54px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.st{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 14px 24px;text-align:center}
+.st:not(:last-child):after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--g);border-right:2px solid var(--g);transform:translateY(-50%) rotate(45deg);z-index:1}
+.st .no{width:46px;height:46px;margin:0 auto;border-radius:50%;background:var(--gl);color:var(--g);font-weight:800;display:grid;place-items:center;font-size:15px}
+.st.b{border-color:var(--g);background:#f4fbf7}
+.st.b .no{background:var(--g);color:#fff}
+.st:last-child .no{background:var(--dk);color:#fff}
+.st h5{margin-top:14px;font-size:15px;font-weight:800;line-height:1.4}
+.st p{margin-top:6px;font-size:12.5px;color:var(--sub)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(4,1fr)}.st:nth-child(4):after{display:none}}
+@media(max-width:700px){.steps{grid-template-columns:1fr}.st{display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px}.st .no{margin:0}.st h5{margin-top:0}.st h5 br{display:none}.st:nth-child(4):after{display:block}.st:not(:last-child):after{right:auto;left:42px;top:auto;bottom:-12px;transform:rotate(135deg)}}
+
+/* comparison table */
+.ctw{margin-top:40px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ctm{display:none;margin-top:28px;font-size:13px;color:var(--mut)}
+.ct{width:100%;min-width:640px;border-collapse:collapse;border-top:2px solid var(--dk);background:#fff;font-size:14.5px}
+.ct th,.ct td{padding:16px 14px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);text-align:center}
+.ct th:first-child,.ct td:first-child{border-left:0;text-align:left;font-weight:700;color:var(--ink);width:34%}
+.ct thead th{background:var(--bg);font-weight:800;color:var(--dk);font-size:15px;line-height:1.35}
+.ct thead th small{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+.ct thead th.on{background:var(--g);color:#fff}
+.ct thead th.on small{color:#d3f0e3}
+.ct td.on{background:var(--gl)}
+.ct .y{color:var(--g);font-weight:700}
+.ct .n{color:var(--mut)}
+.kd{margin-top:40px;border-top:2px solid var(--dk);background:#fff}
+.kd div{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--line)}
+.kd b{padding:18px 20px;font-size:15px;font-weight:800;color:var(--dk);background:var(--bg)}
+.kd span{padding:18px 20px;font-size:14.5px;color:var(--sub)}
+.kd div.on b{background:var(--g);color:#fff}
+.kd div.on span{background:var(--gl);color:var(--dk);font-weight:600}
+.kd div.s b{background:#fffaf0;color:var(--gold)}
+.subh{margin-top:80px;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em}
+@media(max-width:700px){.ctm{display:block}.kd div{grid-template-columns:110px 1fr}.kd b,.kd span{padding:15px 14px}}
+
+/* compare cards */
+.cmp{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cm{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:#fff;position:relative}
+.cm.on{border:2px solid var(--g);box-shadow:0 18px 36px -22px rgba(22,163,107,.6)}
+.cm.on:before{content:"현재 과정";position:absolute;top:-12px;left:22px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--g);color:#fff}
+.cm.s{background:linear-gradient(160deg,#fffaf0,#fff);border-color:#ecd9a8}
+.cm .lt{font-size:34px;font-weight:900;color:var(--g);line-height:1}
+.cm.s .lt{color:var(--gold)}
+.cm h5{margin-top:10px;font-size:16px;font-weight:800}
+.cm .pr{margin-top:4px;font-size:18px;font-weight:800;color:var(--dk)}
+.cm ul{list-style:none;margin-top:14px;display:grid;gap:6px}
+.cm li{font-size:13.5px;color:var(--sub)}
+.cm li.x{color:var(--mut);text-decoration:line-through}
+.cm a{display:block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--g)}
+@media(max-width:900px){.cmp{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cmp{grid-template-columns:1fr}}
+
+/* notice */
+.notice{padding:28px 30px;border-radius:18px;background:#fff8e6;border:1px solid #f3e1b0}
+.notice h5{font-size:16px;font-weight:800;color:#4a3c14}
+.notice ul{margin-top:12px;padding-left:18px;display:grid;gap:6px}
+.notice li{font-size:14px;color:#6b5a2b}
+
+/* faq */
+.faq{margin-top:40px;display:grid;gap:10px}
+.fq{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.fq button{width:100%;text-align:left;padding:20px 54px 20px 22px;font-family:inherit;font-size:15.5px;font-weight:700;color:var(--ink);background:none;border:0;cursor:pointer;position:relative}
+.fq button:before{content:"Q";color:var(--g);font-weight:900;margin-right:10px}
+.fq button:after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--mut);transition:.2s}
+.fq.on button:after{transform:translateY(-50%) rotate(45deg);color:var(--g)}
+.fq .a{display:none;padding:0 22px 22px 46px;font-size:14.5px;color:var(--sub)}
+.fq.on .a{display:block}
+
+/* final cta */
+.next{background:radial-gradient(90% 120% at 50% 100%,#1d6b4d 0%,var(--dk) 50%,var(--dk2) 100%);color:#fff;text-align:center;padding:120px 0}
+.next .big{font-size:clamp(54px,9vw,110px);font-weight:900;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:2px #34d399}
+.next h3{margin-top:28px;font-size:clamp(24px,3.2vw,34px);font-weight:800;line-height:1.4}
+.next p{margin-top:16px;color:#c6e6d7;font-size:16px}
+.next .acts2{margin:38px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.next .acts2 .btn{min-width:200px}
+.next .ph{margin-top:22px;font-size:26px;font-weight:800;color:#fff}
+.next .ph small{display:block;font-size:13px;font-weight:600;color:#a7e3c8;letter-spacing:.1em}
+
+footer{background:#0a0f0d;color:#9ca3af;font-size:13px;padding:40px 0 110px}
+footer b{color:#e5e7eb}
+
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:none;gap:8px;box-shadow:0 -8px 24px rgba(0,0,0,.06)}
+.mbar .btn{flex:1;padding:14px 10px;font-size:14.5px}
+@media(max-width:900px){.mbar{display:flex}}
+
+/* ===== C extras ===== */
+.thumb .tags span.c{background:rgba(201,162,74,.2);color:#f4dd9c;border-color:rgba(201,162,74,.5)}
+.ov .bd.c,.tbl .bd.c{background:var(--gold)}
+.ov tr.hc td:last-child{background:#fff6e0}
+.ov tr.hc .in{color:#8a6516}
+.fc.new.c{background:linear-gradient(140deg,#fff6e0,#fff);border-color:#f3e1b0}
+.fc.new.c h4:after{background:var(--gold)}
+.fc.new.c .n{color:var(--gold)}
+.dia .nd.cz{background:#fff8e6;border-color:var(--gold)}
+.dia .nd.cz small{color:#a07c25}
+.dia .nd.cz .ad{background:var(--gold);color:#fff}
+.dia .nd.ps2 .ad{background:var(--gold);color:#fff}
+@media(max-width:560px){.dia .nd{padding:4px;overflow:hidden}.dia .nd .ad{display:none}.dia .nd small{font-size:8.5px;letter-spacing:0}.dia .nd b{font-size:10px;margin-top:2px}.dia .core span{font-size:10.5px}}
+.lec div.lz .pl{background:var(--gold)}
+.eg.e4{grid-template-columns:repeat(2,1fr)}
+.ec.cz .top{background:#fff6e0}
+.ec.cz .top small{color:#a07c25}
+.ec.cz li:before{background:var(--gold)}
+.ac .tg{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#fff;letter-spacing:0;vertical-align:1px}
+.ac .tg.c{background:var(--gold)}
+.ac.cz:before{background:var(--gold)}
+.ac.cz .lb{color:#a07c25}
+.ac.cz li:before{background-color:var(--gold)}
+.flow div.cz b{background:var(--gold);color:#fff}
+.chk div.add.c{background:#fff8e6;border-color:#f3e1b0}
+.chk div.add.c:after{background:var(--gold)}
+.chk div.add.c:before{background-color:var(--gold)}
+.st.c{border-color:#e8cf8f;background:#fffaf0}
+.st.c .no{background:var(--gold);color:#fff}
+.st h5{font-size:14.5px}
+.lg{margin-top:18px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.lg .b:before{background:var(--g)}.lg .c:before{background:var(--gold)}
+.svs{margin:40px auto 0;max-width:900px}
+.svs h5{text-align:center;font-size:clamp(18px,2.2vw,22px);font-weight:800;color:var(--dk)}
+.svs h5 em{font-style:normal;color:var(--g)}
+.svg{margin-top:22px;display:grid;grid-template-columns:1fr 1.25fr;gap:14px}
+.svg>div{border-radius:18px;padding:26px 26px 24px;background:#fff;border:1px solid var(--line)}
+.svg>div.c{background:#fffaf0;border:2px solid #e8cf8f}
+.svg .k{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--gl);color:var(--g)}
+.svg .c .k{background:var(--gold);color:#fff}
+.svg h6{margin-top:12px;font-size:18px;font-weight:800;color:var(--dk)}
+.svg ul{margin-top:12px;padding-left:18px;display:grid;gap:6px}
+.svg li{font-size:14.5px;color:var(--sub)}
+.svg li b{color:#7a5d17}
+@media(max-width:860px){.eg.e4{grid-template-columns:1fr}}
+@media(max-width:760px){.svg{grid-template-columns:1fr}}
+
+/* S special emphasis */
+.cm.sp{background:radial-gradient(120% 100% at 0% 0%,#1d6b4d 0%,var(--dk) 55%,var(--dk2) 100%);border:2px solid var(--gold);color:#fff;box-shadow:0 24px 44px -24px rgba(11,61,44,.75);transform:translateY(-6px)}
+.cm.sp .pm{position:absolute;top:-12px;left:22px;font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#e7c873,#b8892b);color:#1f1606}
+.cm.sp .lt{color:#e7c873}
+.cm.sp h5{color:#fff}
+.cm.sp .pr{color:#e7c873;font-size:17px}
+.cm.sp .pd{margin-top:10px;font-size:13px;line-height:1.65;color:#c6e6d7}
+.cm.sp li{color:#e2f5ec}
+.cm.sp li:before{content:"✓ ";color:#e7c873;font-weight:800}
+.cm.sp .pbtn{display:block;margin-top:16px;padding:11px 10px;border-radius:10px;text-align:center;background:linear-gradient(135deg,#e7c873,#c9a24a);color:#1f1606;font-size:13px;font-weight:800}
+.kd div.s b{background:linear-gradient(135deg,#e7c873,#c9a24a);color:#1f1606}
+.kd div.s span{background:#fffaf0;color:#4a3c14}
+@media(max-width:900px){.cm.sp{transform:none}}
+.cm.sp .slk{display:block;margin-top:16px;font-size:13.5px;font-weight:700;color:#e7c873}
+.cm.sp .slk+.pbtn{margin-top:12px}
+
+/* compare table v2 */
+.ctw{padding-top:14px}
+.cv{width:100%;min-width:680px;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.cv thead th{padding:0 8px 14px;vertical-align:bottom;font-weight:400}
+.cv thead th.lb{text-align:left;font-size:13px;font-weight:700;color:var(--mut);padding-left:18px;width:36%}
+.cv .hd{position:relative;border-radius:16px 16px 0 0;background:#fff;border:1px solid var(--line);border-bottom:0;padding:18px 10px 14px;text-align:center}
+.cv .hd b{display:block;font-size:28px;font-weight:900;line-height:1;color:var(--g)}
+.cv .hd span{display:block;margin-top:6px;font-size:14px;font-weight:800;color:var(--dk)}
+.cv .hd small{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);font-weight:600}
+.cv th.on .hd{background:var(--dk);border-color:var(--dk);padding-top:26px}
+.cv th.on .hd b{color:#34d399}.cv th.on .hd span{color:#fff}.cv th.on .hd small{color:#a7e3c8}
+.cv .hd em{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#34d399;color:var(--dk2);white-space:nowrap}
+.cv tbody th,.cv tbody td,.cv tfoot th,.cv tfoot td{padding:14px 10px;border-bottom:1px dashed var(--line);background:#fff}
+.cv tbody th{text-align:left;font-weight:600;color:var(--ink);padding-left:18px}
+.cv tbody td,.cv tfoot td{text-align:center}
+.cv td.on{background:#f0faf5;border-left:2px solid var(--dk);border-right:2px solid var(--dk)}
+.cv tr.gp th{padding:18px 18px 8px;background:transparent;border-bottom:0}
+.cv tr.gp th span{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--g2);padding:4px 12px;border-radius:999px;background:var(--gl)}
+.cv tr.gp+tr th,.cv tr.gp+tr td{border-top:0}
+.cv i.ok,.cvl i.ok{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px no-repeat;vertical-align:middle}
+.cv i.no,.cvl i.no{display:inline-block;width:14px;height:2px;border-radius:2px;background:#cfd6d2;vertical-align:middle}
+.cv .tx{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--gl);color:var(--g2)}
+.cv td.on .tx{background:var(--dk);color:#fff}
+.cv tfoot th{text-align:left;padding-left:18px;font-weight:800;color:var(--dk);border-bottom:0;background:var(--bg);border-radius:0 0 0 14px}
+.cv tfoot td{background:var(--bg);border-bottom:0}
+.cv tfoot td strong{font-size:17px;font-weight:900;color:var(--dk)}
+.cv tfoot td.on{background:var(--dk);border-radius:0 0 16px 16px}
+.cv tfoot td.on strong{color:#34d399}
+.cvl{margin-top:16px;display:flex;gap:18px;justify-content:flex-end;font-size:13px;color:var(--sub)}
+.cvl span{display:flex;align-items:center;gap:8px}
+@media(max-width:700px){.cv{min-width:0;table-layout:fixed;font-size:12.5px}.cv thead th.lb{width:38%;padding-left:8px;font-size:11.5px}.cv thead th{padding:0 3px 10px}.cv .hd{padding:14px 2px 10px;border-radius:12px 12px 0 0}.cv th.on .hd{padding-top:20px}.cv .hd b{font-size:20px}.cv .hd span{font-size:11.5px}.cv .hd small{display:none}.cv .hd em{font-size:9.5px;padding:2px 6px}.cv tbody th,.cv tfoot th{padding:11px 6px 11px 8px;font-size:12.5px;word-break:keep-all}.cv tbody td,.cv tfoot td{padding:11px 2px}.cv tr.gp th{padding:14px 8px 6px}.cv .tx{font-size:10.5px;padding:3px 6px}.cv i.ok{width:18px;height:18px;background-size:10px}.cv tfoot td strong{font-size:14px}.ctm{display:none!important}.cvl{justify-content:center}}
+
+</style>
+</head>
+<body>
+
+<!-- 사이트 공통 헤더 아래에 위치 -->
+<section class="subtop">
+  <div class="wrap">
+    <div class="crumb">HOME &nbsp;›&nbsp; 프로그램 및 비용 &nbsp;›&nbsp; 성범죄 재범방지교육 &nbsp;›&nbsp; <b>C 어드밴스드과정</b></div>
+
+    <div class="prod">
+      <div class="thumb">
+        <div>
+          <span class="chip">ONLINE + LIVE</span>
+          <div class="t1">COURSE C · ADVANCED</div>
+          <div class="t2">성범죄 · 디지털성범죄<br>재범방지교육</div>
+          <div class="tags"><span>PAI(또는 TCI) 검사</span><span>KISD 검사</span><span class="c">온라인 집중교육</span><span class="c">맞춤 면담</span></div>
+        </div>
+        <div class="big"><b>C</b><span><small>ADVANCED COURSE</small>어드밴스드과정</span></div>
+      </div>
+
+      <div class="pinfo">
+        <div class="cat">성범죄 재범방지교육 · COURSE C</div>
+        <h1>성범죄 · 디지털성범죄 재범방지교육<br>C 어드밴스드과정</h1>
+        <p class="desc">B 코어과정에 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담과 재범가능성 심층 의견서가 더해진 과정입니다.</p>
+        <div class="price"><b>500,000원</b><span>VAT 포함</span></div>
+        <dl class="spec">
+          <div><dt>교육 방식</dt><dd>온라인 강의 + <em>실시간 온라인 집중교육(Zoom or 전화)</em></dd></div>
+          <div><dt>교육 구성</dt><dd>재범방지 · 준법·책임의식 · 반성·성찰 행동변화교육 + 집중교육</dd></div>
+          <div><dt>심리검사</dt><dd><em>2종</em><span style="display:block">① PAI 성격평가검사 또는 TCI (택 1)<br>② KISD 성일탈검사</span></dd></div>
+          <div><dt>맞춤 면담</dt><dd><em>K-SORAS-G 기반 맞춤 면담</em></dd></div>
+          <div><dt>전문가 소견</dt><dd><em>재범가능성 심층 의견서</em></dd></div>
+          <div><dt>제공 자료</dt><dd>수료증 포함 18종</dd></div>
+          <div><dt>수강 기간</dt><dd>최대 30일</dd></div>
+          <div><dt>진행 절차</dt><dd>7단계</dd></div>
+        </dl>
+        <div class="total"><span>총 결제금액</span><b>500,000원</b></div>
+        <div class="acts">
+          <a href="tel:050713515463" class="btn btn-g full">C 어드밴스드과정 신청하기 0507-1351-5463</a>
+        </div>
+        <p class="tel">상담 전화 <a href="tel:050713515463">0507-1351-5463</a> · 상황에 맞는 과정을 먼저 안내해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="tnav"><div class="wrap">
+  <a href="#info" class="on">상세정보</a><a href="#edu">교육 구성</a><a href="#assess">심리평가 · 면담</a><a href="#mats">제공 자료</a><a href="#process">진행 절차</a><a href="#compare">과정 비교</a><a href="#faq">FAQ</a>
+</div></nav>
+
+<!-- INFO -->
+<section class="sec" id="info">
+  <div class="narrow">
+    <span class="eyebrow">MHS Sexual Offense Recidivism Prevention</span>
+    <h2 class="h2">성범죄 · 디지털성범죄 재범방지교육<br><em>C 어드밴스드과정</em></h2>
+    <div class="intro">
+      <p>성범죄 또는 디지털성범죄와 관련해 <b>재범방지교육, 전문 심리검사, 실시간 집중교육과 전문가 맞춤 면담까지 함께 준비</b>하는 심화 과정입니다.</p>
+      <p>성범죄 재범방지교육, 준법·책임의식 강화교육, 반성·성찰 행동변화교육을 이수한 뒤 <b>PAI 성격평가검사(또는 TCI)와 KISD 검사</b>를 실시합니다. 이어서 전문가와 <b>실시간 온라인 집중교육(Zoom or 전화) 및 K-SORAS-G 기반 맞춤 면담</b>을 진행하고, 교육 · 검사 · 면담 내용을 종합 검토하여 <b>재범가능성 심층 의견서</b>를 작성합니다.</p>
+    </div>
+
+    <div class="blk">
+      <span class="eyebrow">01. Course Overview</span>
+      <h2 class="h2">과정 <em>한눈에 보기</em></h2>
+      <table class="ov">
+        <tr class="hl"><td>교육 방식</td><td class="in">온라인 동영상 강의 + 실시간 온라인 집중교육(Zoom or 전화)</td></tr>
+        <tr><td>온라인 교육</td><td><b>성범죄 재범방지 · 준법·책임의식 강화 · 반성·성찰 행동변화</b></td></tr>
+        <tr class="hl"><td>CBT 재범방지 실천자료</td><td class="in">기본 자기점검지 · 재범방지 행동변화 계획서 포함</td></tr>
+        <tr class="hc"><td>인지행동치료(CBT) 심층 자기점검지</td><td class="in">포함<span class="bd c">C 추가</span></td></tr>
+        <tr class="hl"><td>심리검사 2종</td><td class="in">2종 포함<span class="bd">B부터</span></td></tr>
+        <tr class="hl sub"><td>검사 ① 성격 · 기질 검사</td><td class="in">PAI 성격평가검사 <span class="or">또는</span> TCI 기질 및 성격검사 <span class="pick">택 1</span></td></tr>
+        <tr class="hl sub last"><td>검사 ② 성일탈 검사</td><td class="in">KISD 성일탈검사</td></tr>
+        <tr class="hc"><td>실시간 온라인 집중교육(Zoom or 전화)</td><td class="in">포함<span class="bd c">C 추가</span></td></tr>
+        <tr class="hc"><td>K-SORAS-G 기반 맞춤 면담</td><td class="in">포함<span class="bd c">C 추가</span></td></tr>
+        <tr class="hc"><td>전문가 의견서</td><td class="in">재범가능성 심층 의견서<span class="bd c">C 심화</span></td></tr>
+        <tr><td>교육 비용</td><td><b>500,000원</b></td></tr>
+        <tr><td>수강 기간</td><td>결제일로부터 최대 30일</td></tr>
+        <tr><td>제공 자료</td><td>수료증 4종 · 소감문 · CBT · 문답자료 6종 · 서약 및 사후지원 4종 · 심리평가 · 면담 · 의견서 4종 (총 18종)</td></tr>
+      </table>
+    </div>
+
+    <div class="blk">
+      <span class="eyebrow">02. Recommended For</span>
+      <h2 class="h2">이런 분께 <em>권합니다</em></h2>
+      <ul class="rec">
+        <li><b>01</b>온라인 교육과 심리검사뿐 아니라 전문가의 실시간 집중교육이 필요한 분</li>
+        <li><b>02</b>자신의 심리적 특성과 성 관련 인식 · 행동 위험요인을 깊이 있게 점검하고 싶은 분</li>
+        <li><b>03</b>PAI(또는 TCI) · KISD 검사와 K-SORAS-G 기반 맞춤 면담을 함께 진행하려는 분</li>
+        <li><b>04</b>전문가와 직접 고위험 상황 대처와 재범방지 계획을 점검하고 싶은 분</li>
+        <li><b>05</b>교육 · 검사 · 면담 · CBT 심층 자기점검지와 심층 의견서를 종합적으로 준비하려는 분</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <span class="eyebrow">03. Course Features</span>
+      <h2 class="h2">C 어드밴스드과정의 <em>핵심 특징</em></h2>
+      <div class="feat">C 어드밴스드과정은 B 코어과정의 온라인 교육, PAI(또는 TCI) · KISD 심리검사에 <b>인지행동치료(CBT) 심층 자기점검지, 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담</b>이 추가된 과정입니다. 전문가가 직접 면담한 내용까지 반영하여, 서면 자료 중심의 B 과정 소견서보다 한층 깊이 있는 <b>재범가능성 심층 의견서</b>를 작성합니다.</div>
+      <div class="cls"><h6>과정 구분 안내</h6>사건별 1:1 맞춤 설계가 필요한 경우에는 C 과정 전체를 포함하는 <em>S 스페셜 케어</em>를 전화 상담 후 안내해 드립니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="wrap">
+    <span class="tg">COURSE C · ADVANCED</span>
+    <h2>교육과 검사에서 끝나지 않고<br><em>전문가와 직접 마주하는 과정</em></h2>
+    <p>교육으로 돌아보고, 검사로 확인하고, 전문가와의 면담으로 깊이 점검합니다.</p>
+    <div class="kpis">
+      <div><b>3+1</b><small>온라인 교육 + 집중교육</small></div>
+      <div><b>2종+1</b><small>심리검사 + 맞춤 면담</small></div>
+      <div><b>18종</b><small>수료 후 제공 자료</small></div>
+      <div><b>7단계</b><small>진행 절차</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Course Points</span>
+      <h2 class="h2">C 어드밴스드과정으로<br><em>준비할 수 있는 것</em></h2>
+      <p class="lead">B 코어과정의 교육 · 심리검사 위에 실시간 집중교육과 맞춤 면담, 심층 의견서가 더해집니다.</p>
+    </div>
+    <div class="fg">
+      <div class="fc"><span class="n">01</span><div><small>B 코어과정 구성을 모두 포함하는</small><h4>온라인 교육 · PAI(또는 TCI) &amp; KISD</h4></div></div>
+      <div class="fc new c"><span class="n">02</span><div><small>전문가가 직접 진행하는</small><h4 data-tag="C 추가">실시간 온라인 집중교육(Zoom or 전화)</h4></div></div>
+      <div class="fc new c"><span class="n">03</span><div><small>구조화된 면담으로 위험요인을 살피는</small><h4 data-tag="C 추가">K-SORAS-G 기반 맞춤 면담</h4></div></div>
+    </div>
+    <div class="svs">
+      <h5>전문가 의견서, <em>B와 C는 이렇게 다릅니다</em></h5>
+      <div class="svg">
+        <div><span class="k">B 코어과정</span><h6>재범가능성 평가 소견서</h6>
+          <ul><li>온라인 교육 3종 참여 내용</li><li>소감문 · CBT 기초 작성자료</li><li>PAI(또는 TCI) · KISD 검사 결과</li><li>서면 자료 중심의 종합 검토</li></ul></div>
+        <div class="c"><span class="k">C 어드밴스드과정</span><h6>재범가능성 심층 의견서</h6>
+          <ul><li>B 소견서의 검토 자료 전체</li><li><b>인지행동치료(CBT) 심층 자기점검지</b> 작성 내용</li><li><b>실시간 온라인 집중교육(Zoom or 전화)</b>에서 확인한 사건 과정 · 고위험 상황</li><li><b>K-SORAS-G 기반 맞춤 면담</b>으로 정리한 위험요인 · 보호요인</li><li>전문가가 직접 면담한 내용을 반영한 개인별 재범방지 계획</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANYTIME -->
+<section class="sec any">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Online · Live</span>
+      <h2 class="h2">온라인 교육과<br><em>실시간 Zoom · 전화로 진행합니다</em></h2>
+      <p class="lead">센터 방문 없이 PC와 모바일로 수강하고, 집중교육과 맞춤 면담은 Zoom 또는 전화로 진행합니다.</p>
+    </div>
+    <div class="anyg">
+      <div class="device">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="lec">
+          <div class="dn"><span class="pl">▶</span>온라인 교육 3종<span class="st">수강 완료</span></div>
+          <div class="dn"><span class="pl">✎</span>PAI(또는 TCI) &amp; KISD 검사<span class="st">완료</span></div>
+          <div class="lz"><span class="pl">●</span>실시간 온라인 집중교육(Zoom or 전화)<span class="st">일정 확정</span></div>
+          <div class="lz"><span class="pl">●</span>K-SORAS-G 기반 맞춤 면담<span class="st">대기</span></div>
+          <div class="ts"><span class="pl">✎</span>심층 의견서<span class="st">대기</span></div>
+        </div>
+        <div class="prog"><i></i></div><small>전체 진행률 60%</small>
+      </div>
+      <div class="anyl">
+        <div><span class="n">01</span><div><h4>24시간 온라인 수강</h4><p>온라인 교육 3종은 원하는 시간에 PC · 모바일로 들을 수 있습니다.</p></div></div>
+        <div><span class="n">02</span><div><h4>온라인 심리검사</h4><p>교육 이수 후 안내받은 링크로 PAI(또는 TCI) &amp; KISD 검사를 진행합니다.</p></div></div>
+        <div><span class="n">03</span><div><h4>실시간 Zoom · 전화 진행</h4><p>집중교육과 K-SORAS-G 기반 맞춤 면담은 전문가와 일정을 맞춰 화상으로 진행합니다.</p></div></div>
+        <div><span class="n">04</span><div><h4>개인정보 보호</h4><p>검사 결과와 면담 내용은 교육 · 평가 목적 외에 사용하지 않습니다.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARE -->
+<section class="sec care">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" style="color:#34d399">MHS Care Service</span>
+      <h2 class="h2">교육부터 면담, 의견서 발송까지<br>전문가가 함께합니다</h2>
+      <p class="lead">신청부터 자료 발급까지 담당자와 전문가가 단계별로 확인하고 안내합니다.</p>
+    </div>
+    <div class="cg">
+      <div class="cc"><span class="no">CARE 01</span><h4>신청 전 상담</h4><p>사건 단계와 상황을 듣고 C 과정이 맞는지 먼저 확인합니다.</p></div>
+      <div class="cc"><span class="no">CARE 02</span><h4>수강 · 검사 · 일정 관리</h4><p>교육 진도와 검사 완료를 확인한 뒤 온라인 집중교육 · 면담 일정을 잡습니다.</p></div>
+      <div class="cc"><span class="no">CARE 03</span><h4>실시간 집중교육</h4><p>전문가가 사건 과정과 고위험 상황을 함께 짚고 대처 방법을 교육합니다.</p></div>
+      <div class="cc"><span class="no">CARE 04</span><h4>심층 의견서 작성 · 발송</h4><p>교육 · 작성자료 · 검사 · 면담 내용을 종합해 심층 의견서를 작성합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGRAM -->
+<section class="sec" id="edu">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Course Structure</span>
+      <h2 class="h2">C 어드밴스드과정은<br><em>교육 3종 + 심리검사<br>+ 집중교육 · 맞춤 면담 + 심층 의견서</em>로 구성됩니다</h2>
+      <p class="lead">B 코어과정의 교육과 심리검사에 실시간 집중교육과 맞춤 면담, 심층 의견서를 더합니다.</p>
+    </div>
+    <div class="dia">
+      <div class="ring"></div>
+      <div class="core"><b>C</b><span>어드밴스드과정</span></div>
+      <div class="nd n1"><small>EDU 01</small><b>성범죄<br>재범방지교육</b></div>
+      <div class="nd n2"><small>EDU 02</small><b>준법·책임의식<br>강화교육</b></div>
+      <div class="nd n3"><small>EDU 03</small><b>반성·성찰<br>행동변화교육</b></div>
+      <div class="nd n4 ps"><small>TEST</small><b>PAI(또는 TCI)<br>&amp; KISD 검사</b></div>
+      <div class="nd n5 cz"><small>LIVE</small><b>실시간 온라인<br>집중교육</b><span class="ad">C 추가</span></div>
+      <div class="nd n6 cz"><small>INTERVIEW</small><b>K&#8209;SORAS&#8209;G<br>기반 맞춤 면담</b><span class="ad">C 추가</span></div>
+      <div class="nd n7 ps2"><small>EXPERT</small><b>재범가능성<br>심층 의견서</b><span class="ad">C 심화</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE 1 -->
+<section class="msg m1">
+  <div class="narrow">
+    <div class="qm">“</div>
+    <h3>“다시는 그러지 않겠습니다.”<br><em>그 다짐을 전문가와 함께 점검합니다</em></h3>
+    <p>혼자 쓰는 반성문으로는 내가 어떤 상황에서 위험해지는지 끝까지 들여다보기 어렵습니다.<br>
+    C 어드밴스드과정은 전문가와의 실시간 집중교육과 맞춤 면담을 통해<br>
+    사건의 과정과 고위험 상황, 앞으로의 실천 계획을 함께 확인합니다.</p>
+  </div>
+</section>
+
+<!-- EDU 4 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Basic &amp; Advanced Education</span>
+      <h2 class="h2">기본 및 집중 교육과정<br><em>무엇을 배우나요</em></h2>
+      <p class="lead">온라인 교육 3종을 이수한 뒤 실시간 온라인 집중교육(Zoom or 전화)를 함께 진행합니다.</p>
+    </div>
+    <div class="eg e4">
+      <div class="ec"><div class="top"><small>EDU 01 · ONLINE</small><h4>성범죄 · 디지털성범죄<br>재범방지교육</h4></div>
+        <ul><li>성범죄 · 디지털성범죄의 범위와 법적 책임</li><li>동의의 의미와 성인지 감수성</li><li>피해자가 겪는 신체적 · 심리적 영향</li><li>재범으로 이어지는 위험 요인 이해</li></ul></div>
+      <div class="ec"><div class="top"><small>EDU 02 · ONLINE</small><h4>준법·책임의식<br>강화교육</h4></div>
+        <ul><li>법과 규범을 지켜야 하는 이유</li><li>처벌 구조와 보안처분의 이해</li><li>사회 구성원으로서의 책임</li><li>준법 생활을 위한 실천 기준</li></ul></div>
+      <div class="ec"><div class="top"><small>EDU 03 · ONLINE</small><h4>반성·성찰<br>행동변화교육</h4></div>
+        <ul><li>사건 당시 나의 생각과 감정 돌아보기</li><li>자기합리화와 인지 왜곡 알아차리기</li><li>책임 수용과 진정한 반성의 의미</li><li>앞으로의 행동 변화 다짐</li></ul></div>
+      <div class="ec cz"><div class="top"><small>EDU 04 · LIVE · C 추가</small><h4>성범죄 재범방지<br>실시간 온라인 집중교육(Zoom or 전화)</h4></div>
+        <ul><li>전문가가 직접 진행하는 실시간 교육</li><li>사건 발생 과정과 고위험 상황 확인</li><li>성 관련 인식과 행동 패턴 점검</li><li>자기통제와 고위험 상황 대처 교육</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="sec asm" id="assess">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Assessment &amp; Interview</span>
+      <h2 class="h2">심리평가 · 전문가 면담<br><em>심화 검토</em></h2>
+      <p class="lead">심리검사 결과에 실시간 집중교육과 맞춤 면담 내용까지 더해 종합적으로 검토합니다.</p>
+    </div>
+    <div class="ag">
+      <div class="ac">
+        <span class="lb">TEST 01<span class="tg">B부터</span></span>
+        <h4>PAI 성격평가검사 (또는 TCI)<small>PAI · TCI 중 택일</small></h4>
+        <p>정서 · 성격 · 대인관계 및 충동 조절과 관련된 심리적 특성을 살펴봅니다. 과정에 따라 PAI 대신 TCI(기질 및 성격검사)를 실시할 수 있습니다.</p>
+        <ul><li>정서 · 성격 특성 확인</li><li>충동 조절 · 자기조절 특성 확인</li><li>온라인 또는 모바일로 실시</li></ul>
+      </div>
+      <div class="ac">
+        <span class="lb">TEST 02<span class="tg">B부터</span></span>
+        <h4>KISD 검사<small>성일탈검사</small></h4>
+        <p>성 관련 심리적 특성을 살펴보고, 사건과 관련된 인식 및 판단 과정을 교육자료와 함께 검토합니다.</p>
+        <ul><li>성 관련 인식 확인</li><li>인지왜곡 점검에 연계</li><li>온라인 또는 모바일로 실시</li></ul>
+      </div>
+      <div class="ac cz">
+        <span class="lb">INTERVIEW<span class="tg c">C 추가</span></span>
+        <h4>K-SORAS-G 기반 맞춤 면담<small>한국 성범죄자 위험성 평가척도(K-SORAS-G) 활용</small></h4>
+        <p>전문가가 Zoom 또는 전화로 진행하는 맞춤 면담입니다. 재범 관련 위험요인을 구조적으로 살펴보고, 면담 결과를 다른 교육 · 평가자료와 함께 종합적으로 검토합니다.</p>
+        <ul><li>재범 관련 위험요인 확인</li><li>보호요인과 변화 가능성 확인</li><li>Zoom 또는 전화로 진행</li></ul>
+      </div>
+      <div class="ac cz">
+        <span class="lb">CBT ADVANCED<span class="tg c">C 추가</span></span>
+        <h4>인지행동치료(CBT) 심층 자기점검지<small>Cognitive Behavioral Therapy 심층 자기점검</small></h4>
+        <p>기본 자기점검지에서 한 단계 나아가 위험 상황별 생각 · 감정 · 행동을 구체적으로 정리하고, 집중교육에서 전문가와 함께 점검합니다.</p>
+        <ul><li>상황별 인지왜곡 점검</li><li>대처 행동의 구체화</li><li>집중교육에서 함께 점검</li></ul>
+      </div>
+      <div class="ac wide">
+        <div>
+          <span class="lb">INTENSIVE EDUCATION &amp; INTERVIEW</span>
+          <h4>전문가 집중교육 · 맞춤 면담 → 심층 의견서<small>교육 · 작성자료 · 검사 · 면담 내용 종합 검토</small></h4>
+          <p>온라인 교육과 작성 자료, PAI(또는 TCI) &amp; KISD 검사 결과를 바탕으로 전문가가 실시간 집중교육과 맞춤 면담을 진행하고, 그 내용을 모두 종합해 재범가능성 심층 의견서를 작성합니다.</p>
+        </div>
+        <div class="flow">
+          <div class="cz"><b>1</b>실시간 온라인 재범방지 집중교육</div>
+          <div class="cz"><b>2</b>사건 발생 과정 및 고위험 상황 확인</div>
+          <div class="cz"><b>3</b>성 관련 인식과 행동 패턴 점검</div>
+          <div class="cz"><b>4</b>자기통제 및 고위험 상황 대처교육</div>
+          <div class="cz"><b>5</b>K-SORAS-G 기반 맞춤 면담</div>
+          <div class="cz"><b>6</b>개인별 재범방지 실천계획 점검</div>
+          <div class="cz"><b>7</b>재범가능성 심층 의견서 작성</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE 2 -->
+<section class="msg m2">
+  <div class="narrow">
+    <h3>교육, 검사, 그리고<br><em>전문가와 마주한 시간</em></h3>
+    <p>C 어드밴스드과정의 결과 자료는 다섯 가지를 함께 보여줍니다.</p>
+    <div class="lines">
+      <div><b>교육</b>재범방지 · 준법·책임의식 · 반성·성찰 행동변화교육과 집중교육을 이수한 기록</div>
+      <div><b>실천</b>CBT 기본 자기점검지 · 심층 자기점검지와 재범방지 행동변화 계획서</div>
+      <div><b>검사</b>PAI(또는 TCI) &amp; KISD 검사로 확인한 나의 심리적 특성</div>
+      <div><b>면담</b>전문가와 진행한 K-SORAS-G 기반 맞춤 면담</div>
+      <div><b>의견</b>이 모두를 종합 검토한 전문가의 재범가능성 심층 의견서</div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="sec mats" id="mats">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Materials</span>
+      <h2 class="h2">수료 후 받으시는<br><em>준비 자료 18종</em></h2>
+      <p class="lead">온라인 교육과 작성과제, PAI(또는 TCI) &amp; KISD 심리평가, 실시간 온라인 집중교육(Zoom or 전화) 및 K-SORAS-G 기반 맞춤 면담을 완료하면 총 18종의 결과자료를 제공합니다.</p>
+    </div>
+    <div class="mbox">
+      <div class="mhd"><h4>C 어드밴스드과정 제공 자료<span>18종</span></h4><p>교육 · 검사 · 면담 완료 및 자료 제출 확인 후 발급</p></div>
+      <div class="mgrp"><h6>A. 교육 수료증<i>4종</i></h6><div class="chk">
+        <div class="add c" data-tag="C 추가">성범죄 재범방지 집중교육 수료증 1부</div><div>성범죄 재범방지교육 수료증 1부</div><div>준법·책임의식 강화교육 수료증 1부</div><div>반성·성찰 행동변화교육 수료증 1부</div></div></div>
+      <div class="mgrp"><h6>B. 교육 · 인지행동 · 반성·성찰 자료<i>6종</i></h6><div class="chk">
+        <div>성범죄 재범방지교육 소감문 1부</div><div>준법·책임의식 강화교육 이수 소감문 1부</div><div>인지행동치료(CBT) 기본 자기점검지 1부</div><div class="add c" data-tag="C 추가">인지행동치료(CBT) 심층 자기점검지 1부</div><div>인지행동치료(CBT) 기반 재범방지 행동변화 계획서 1부</div><div>반성·성찰 행동변화교육 문답자료 1부</div></div></div>
+      <div class="mgrp"><h6>C. 재범방지 서약 및 사후지원<i>4종</i></h6><div class="chk">
+        <div>성범죄 영구단절 확약서 1부</div><div>준법생활 실천 서약서 1부</div><div class="sel"><span>단주 이행 서약서 1부<small>필요 시 선택적으로 제공</small></span></div><div>재범방지 사후지원 참여 동의서 1부</div></div></div>
+      <div class="mgrp"><h6>D. 심리평가 · 맞춤 면담 · 전문가 의견자료<i>4종</i></h6><div class="chk">
+        <div class="add" data-tag="B부터"><span>PAI 성격평가검사(또는 TCI) 결과자료 1부<small>온라인 또는 모바일 검사 실시 후 결과자료 제공</small></span></div>
+        <div class="add" data-tag="B부터"><span>KISD 검사 결과자료 1부<small>온라인 또는 모바일 검사 실시 후 결과자료 제공</small></span></div>
+        <div class="add c" data-tag="C 추가"><span>K-SORAS-G 기반 맞춤 면담 자료 1부<small>전문가 면담을 통해 확인한 관련 위험요인 및 보호요인 정리</small></span></div>
+        <div class="add c" data-tag="C 심화"><span>재범가능성 심층 의견서 1부<small>교육 · CBT 작성자료 · PAI(또는 TCI) · KISD · 온라인 집중교육 및 K-SORAS-G 기반 맞춤 면담 내용을 종합하여 작성</small></span></div></div></div>
+      <div class="mnote">사건별 1:1 맞춤 케어가 필요하다면 C 과정 전체를 포함하는 S 스페셜 케어를 전화 상담으로 안내해 드립니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Process</span>
+      <h2 class="h2">C 어드밴스드과정<br><em>진행 절차</em></h2>
+      <p class="lead">녹색은 B 코어과정부터, 금색은 C 어드밴스드과정에서 더해지는 절차입니다.</p>
+      <div class="lg"><span class="b">B 코어과정부터</span><span class="c">C 어드밴스드과정 추가</span></div>
+    </div>
+    <div class="steps">
+      <div class="st"><div class="no">01</div><div><h5>회원가입 및<br>교육신청</h5><p>과정 선택 후 결제</p></div></div>
+      <div class="st"><div class="no">02</div><div><h5>온라인 수강</h5><p>성범죄 · 준법 · 반성·성찰</p></div></div>
+      <div class="st"><div class="no">03</div><div><h5>수료증 발급신청<br>및 문답 작성</h5><p>소감문 · CBT 기본 자기점검지 · 심층 자기점검지</p></div></div>
+      <div class="st b"><div class="no">04</div><div><h5>카톡채널 제출 및<br>온라인 심리검사</h5><p>PAI(또는 TCI) &amp; KISD</p></div></div>
+      <div class="st c"><div class="no">05</div><div><h5>온라인 성범죄<br>집중교육 진행</h5><p>Zoom or 전화 · 맞춤 면담</p></div></div>
+      <div class="st c"><div class="no">06</div><div><h5>심층 의견서<br>작성 및 발송</h5><p>전문가 종합 검토</p></div></div>
+      <div class="st"><div class="no">07</div><div><h5>교육 종료 및<br>자료 발급</h5><p>18종 자료 수령</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT GUIDE -->
+<section class="sec" style="padding-top:0">
+  <div class="narrow">
+    <span class="eyebrow">Payment &amp; Course Guide</span>
+    <h2 class="h2">결제 및 <em>수강 안내</em></h2>
+    <table class="tbl">
+      <tr><th>STEP 01</th><td><b style="color:var(--dk)">전화 상담 신청 후 프로그램 선택</b><br>먼저 0507-1351-5463로 전화 상담을 신청해 주세요. 상담을 통해 현재 상황과 필요한 준비 범위를 확인한 뒤 알맞은 프로그램을 선택하고 결제를 진행합니다.</td></tr>
+      <tr><th>STEP 02</th><td><b style="color:var(--dk)">원하는 결제수단 선택</b><br>무통장 입금 또는 신용카드 결제 중 선택할 수 있습니다. 무통장 입금은 입금자명을 알려주시면 확인 후 수강이 시작됩니다.<br><b style="color:var(--dk)">농협 741011-56-147395 · 예금주 윤영준</b></td></tr>
+            <tr><th>수강 기간</th><td>결제일로부터 최대 30일 동안 이용할 수 있습니다.</td></tr>
+      <tr><th>검사 · 집중교육 안내</th><td>온라인 교육 이수와 자료 제출이 확인되면 PAI(또는 TCI) &amp; KISD 검사 링크를 카카오톡 채널로 안내하고, 검사 완료 후 온라인 집중교육 · 맞춤 면담 일정을 조율해 드립니다.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec" id="compare" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Compare</span>
+      <h2 class="h2">성범죄 · 디지털성범죄<br><em>재범방지교육 과정 비교</em></h2>
+      <p class="lead">온라인 교육 · 심리검사 · 전문가 평가와 집중교육 포함 여부를 비교해 보세요.</p>
+    </div>
+    <p class="ctm">모바일에서는 표를 좌우로 밀어 전체 내용을 확인할 수 있습니다.</p>
+    <div class="ctw"><table class="cv">
+      <thead><tr><th class="lb">구성 항목</th>
+        <th><div class="hd"><b>A</b><span>베이직</span><small>200,000원</small></div></th>
+        <th><div class="hd"><b>B</b><span>코어</span><small>320,000원</small></div></th>
+        <th class="on"><div class="hd"><em>현재 과정</em><b>C</b><span>어드밴스드</span><small>500,000원</small></div></th></tr></thead>
+      <tbody><tr class="gp"><th colspan="4"><span>온라인 교육</span></th></tr><tr><th>성범죄 재범방지교육</th><td><i class="ok"></i></td><td><i class="ok"></i></td><td class="on"><i class="ok"></i></td></tr><tr><th>준법·책임의식 강화교육</th><td><i class="ok"></i></td><td><i class="ok"></i></td><td class="on"><i class="ok"></i></td></tr><tr><th>반성·성찰 행동변화교육</th><td><i class="ok"></i></td><td><i class="ok"></i></td><td class="on"><i class="ok"></i></td></tr><tr class="gp"><th colspan="4"><span>재범방지 실천자료</span></th></tr><tr><th>인지행동치료(CBT) 기반 재범방지 행동변화 계획서</th><td><i class="ok"></i></td><td><i class="ok"></i></td><td class="on"><i class="ok"></i></td></tr><tr><th>인지행동치료(CBT) 심층 자기점검지</th><td><i class="no"></i></td><td><i class="no"></i></td><td class="on"><i class="ok"></i></td></tr><tr class="gp"><th colspan="4"><span>심리평가 · 전문가 소견</span></th></tr><tr><th>PAI 성격평가검사 (또는 TCI)</th><td><i class="no"></i></td><td><i class="ok"></i></td><td class="on"><i class="ok"></i></td></tr><tr><th>KISD 성일탈검사</th><td><i class="no"></i></td><td><i class="ok"></i></td><td class="on"><i class="ok"></i></td></tr><tr><th>전문가 소견서 · 의견서</th><td><i class="no"></i></td><td><span class="tx">평가 소견서</span></td><td class="on"><span class="tx">심층 의견서</span></td></tr><tr class="gp"><th colspan="4"><span>집중교육 · 맞춤 면담</span></th></tr><tr><th>실시간 온라인 집중교육(Zoom or 전화)</th><td><i class="no"></i></td><td><i class="no"></i></td><td class="on"><i class="ok"></i></td></tr><tr><th>K-SORAS-G 기반 맞춤 면담</th><td><i class="no"></i></td><td><i class="no"></i></td><td class="on"><i class="ok"></i></td></tr></tbody>
+      <tfoot><tr><th>수료 후 제공 자료</th><td><strong>12종</strong></td><td><strong>15종</strong></td><td class="on"><strong>18종</strong></td></tr></tfoot>
+    </table></div>
+    <div class="cvl"><span><i class="ok"></i>포함</span><span><i class="no"></i>미포함</span></div>
+
+    <h3 class="subh">과정별 핵심 차이</h3>
+    <div class="kd">
+      <div><b>A 베이직</b><span>재범방지 교육 3종과 CBT 및 기본적인 재범방지 실천자료로 구성됩니다.</span></div>
+      <div><b>B 코어</b><span>A 구성에 PAI(또는 TCI) &amp; KISD 심리검사와 평가 소견서가 추가됩니다.</span></div>
+      <div class="on"><b>C 어드밴스드</b><span>B 구성에 인지행동치료(CBT) 심층 자기점검지, 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담과 심층 의견서가 추가됩니다.</span></div>
+      <div class="s"><b>S 스페셜 케어</b><span>C 구성을 바탕으로 사건의 성격과 진행 단계, 내담자의 심리적 특성을 종합적으로 검토하여 1:1로 설계하는 맞춤 과정입니다. 정해진 틀에 맞추기보다 한 사람의 상황에 가장 필요한 준비를 함께 설계하며, 구성과 비용은 전화 상담 후 개별 안내해 드립니다.</span></div>
+    </div>
+
+    <h3 class="subh">과정별 비용</h3>
+    <div class="cmp">
+      <div class="cm"><div class="lt">A</div><h5>베이직과정</h5><div class="pr">200,000원</div>
+        <ul><li>온라인 교육 3종</li><li>CBT 기본 자기점검지 · 재범방지 행동변화 계획서</li><li>수료 자료 12종</li><li class="x">심리검사</li><li class="x">평가 소견서</li></ul><a href="/program/a">A 과정 자세히 보기 →</a></div>
+      <div class="cm"><div class="lt">B</div><h5>코어과정</h5><div class="pr">320,000원</div>
+        <ul><li>A 과정 전체</li><li>PAI(또는 TCI) &amp; KISD 온라인 심리검사</li><li>재범 가능성 평가 소견서</li><li>수료 자료 15종</li><li class="x">온라인 집중교육</li></ul><a href="/program/b">B 과정 자세히 보기 →</a></div>
+      <div class="cm on"><div class="lt">C</div><h5>어드밴스드과정</h5><div class="pr">500,000원</div>
+        <ul><li>B 과정 전체</li><li>실시간 온라인 집중교육(Zoom or 전화)</li><li>K-SORAS-G 기반 맞춤 면담</li><li>심층 의견서 · 수료 자료 18종</li></ul></div>
+      <div class="cm s sp"><span class="pm">PREMIUM 1:1</span><div class="lt">S</div><h5>스페셜 케어</h5><div class="pr">상담 후 개별 설계</div>
+        <p class="pd">사건의 성격과 진행 단계, 내담자의 심리적 상태를 면밀히 검토한 뒤 그에 맞는 구성과 비용을 개별적으로 설계합니다.</p>
+        <ul><li>C 어드밴스드과정 전체 포함</li><li>사건 · 심리 상황 맞춤 1:1 설계</li><li>구성 · 비용 전화 상담 후 개별 안내</li></ul><a href="/program/s" class="slk">S 과정 자세히 보기 →</a><a href="tel:050713515463" class="pbtn">1:1 상담 신청 0507-1351-5463</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE + FAQ -->
+<section class="sec" id="faq">
+  <div class="narrow">
+    <div class="notice">
+      <h5>신청 전 꼭 확인해 주세요</h5>
+      <ul>
+        <li>교육 이수 자료와 의견서는 재범방지 노력을 보여주는 참고자료이며, 감형이나 처분 결과를 보장하지 않습니다.</li>
+        <li>법원 · 검찰 제출 여부와 시기는 담당 변호인과 상의하시기 바랍니다.</li>
+        <li>소감문 · CBT 양식과 심리검사는 본인이 직접 작성 · 응답해야 하며, 대리 작성은 허용되지 않습니다.</li>
+        <li>온라인 집중교육과 K-SORAS-G 기반 맞춤 면담은 정해진 일정에 본인이 직접 실시간으로 참여해야 합니다.</li>
+        <li>심층 의견서는 검사 결과, 제출 자료와 면담 내용에 근거해 작성되며, 특정 내용으로 작성해 달라는 요청은 반영할 수 없습니다.</li>
+        <li>수강 기간은 결제일로부터 최대 30일이며, 수강 시작 후 환불 기준은 신청 시 안내되는 환불 규정을 따릅니다.</li>
+      </ul>
+    </div>
+    <div class="center" style="margin-top:80px">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <div class="fq"><button>성범죄와 디지털성범죄 모두 신청할 수 있나요?</button><div class="a">네. 본 과정은 성범죄와 불법촬영, 촬영물 관련 범죄 등 디지털성범죄에 관한 재범방지교육을 함께 다룹니다. 구체적인 사건 유형과 필요한 준비 범위에 따라 과정을 선택하시면 됩니다.</div></div>
+      <div class="fq"><button>C 어드밴스드과정은 B 코어과정과 무엇이 다른가요?</button><div class="a">C 어드밴스드과정은 B 코어과정의 온라인 교육과 PAI(또는 TCI) · KISD 심리검사에 인지행동치료(CBT) 심층 자기점검지, 실시간 온라인 집중교육(Zoom or 전화), K-SORAS-G 기반 맞춤 면담이 추가되고, 이를 모두 반영한 재범가능성 심층 의견서를 작성하는 과정입니다.</div></div>
+      <div class="fq"><button>PAI(또는 TCI)와 KISD 검사는 어떻게 진행되나요?</button><div class="a">교육 진행 중 검사 안내를 받은 후 온라인 또는 모바일로 실시합니다. 구체적인 진행 방법과 일정은 신청 확인 후 별도로 안내해 드립니다.</div></div>
+      <div class="fq"><button>온라인 집중교육과 K-SORAS-G 기반 맞춤 면담은 어떻게 진행되나요?</button><div class="a">온라인 교육과 심리검사를 마친 뒤 전문가와 일정을 조율하여 실시간 화상으로 진행합니다. 사건 관련 인식, 고위험 상황, 자기통제와 보호요인, 재범방지 실천계획 등을 보다 심층적으로 점검합니다.</div></div>
+      <div class="fq"><button>C 과정의 심층 의견서는 B 과정 소견서와 어떻게 다른가요?</button><div class="a">B 코어과정의 소견서는 교육 참여 내용, 작성 자료, PAI(또는 TCI) · KISD 검사 결과를 바탕으로 작성됩니다. C 어드밴스드과정의 심층 의견서는 여기에 전문가가 직접 진행한 온라인 집중교육과 K-SORAS-G 기반 맞춤 면담 내용, 인지행동치료(CBT) 심층 자기점검지까지 더해 위험요인과 보호요인, 재범방지 실천계획을 보다 구체적으로 담아 작성합니다.</div></div>
+      <div class="fq"><button>수료증과 심층 의견서는 언제 받을 수 있나요?</button><div class="a">온라인 교육, 작성 자료 제출, 심리검사, 온라인 집중교육과 맞춤 면담을 모두 마친 뒤 전문가의 검토를 거쳐 발급됩니다. 제출 일정이 정해져 있다면 신청 시 미리 알려 주세요. 일정에 맞춰 진행 순서를 안내해 드립니다.</div></div>
+      <div class="fq"><button>형사절차에서 양형 참고자료로 제출할 수 있나요?</button><div class="a">교육 결과와 심리평가 · 면담 결과는 재범방지 노력을 보여주는 참고자료로 활용할 수 있습니다. 다만 실제 제출 여부와 활용 방식은 사건 상황과 기관의 판단에 따라 달라질 수 있으므로 담당 변호인과 상의하시기 바랍니다.</div></div>
+      <div class="fq"><button>C 어드밴스드과정이 양형에 도움이 되나요?</button><div class="a">양형은 법이 정한 범위 안에서 반성의 정도, 재범방지를 위한 노력 등 여러 사정을 함께 고려하여 정해집니다. C 어드밴스드과정은 온라인 교육과 심리검사에 그치지 않고, 전문가와의 실시간 온라인 집중교육(Zoom or 전화)와 K-SORAS-G 기반 맞춤 면담까지 거쳐 재범방지 노력을 심층 의견서로 정리합니다. 이처럼 교육 · 검사 · 면담을 성실히 이행한 과정은 진정성을 구체적으로 보여줄 수 있는 근거가 되며, 같은 범위 안에서도 판단에 의미 있는 차이를 만들 수 있습니다. 다만 모든 자료는 재범방지 노력을 보여주는 참고자료이며, 최종 판단은 법원이 사건 전체를 종합하여 결정합니다. 하지만 노력 여하에 따라 결과는 달라질 수 있습니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="next">
+  <div class="wrap">
+    <div class="big">NO NEXT TIME</div>
+    <h3>다음은 없어야 합니다.<br>지금이 다시 시작할 때입니다.</h3>
+    <p>성범죄 재범방지교육 · 양형자료 지원센터 MHS가 그 과정을 함께합니다.</p>
+    <div class="acts2">
+      <a href="tel:050713515463" class="btn btn-g">C 어드밴스드과정 신청하기 0507-1351-5463</a>
+    </div>
+    <div class="ph"><small>CALL CENTER</small>0507-1351-5463</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>성범죄 재범방지교육 · 양형자료 지원센터 MHS</b><br>상담 0507-1351-5463</div>
+</footer>
+
+<div class="mbar">
+  <a href="tel:050713515463" class="btn btn-g">신청하기 0507-1351-5463</a>
+</div>
+
+<script>
+document.querySelectorAll('.fq button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'));
+const links=[...document.querySelectorAll('.tnav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<120)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))},{passive:true});
+</script>
+</body>
+</html>

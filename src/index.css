@@ -11001,6 +11001,15 @@
   place-items: center;
   color: #5d7368;
   font-size: 14px;
+  overflow: hidden;
+}
+
+.program-s-page .dir2 .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
 }
 
 .program-s-page .dir2 .qt {
@@ -12281,3 +12290,427 @@
     max-height: 89vh;
   }
 }
+
+/* compare table v2 (Program A / B / C) */
+.program-a-page .ctw,
+.program-b-page .ctw,
+.program-c-page .ctw {
+  padding-top: 14px;
+}
+
+.program-a-page .cv,
+.program-b-page .cv,
+.program-c-page .cv {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+}
+
+.program-a-page .cv thead th,
+.program-b-page .cv thead th,
+.program-c-page .cv thead th {
+  padding: 0 8px 14px;
+  vertical-align: bottom;
+  font-weight: 400;
+}
+
+.program-a-page .cv thead th.lb,
+.program-b-page .cv thead th.lb,
+.program-c-page .cv thead th.lb {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+  padding-left: 18px;
+  width: 36%;
+}
+
+.program-a-page .cv .hd,
+.program-b-page .cv .hd,
+.program-c-page .cv .hd {
+  position: relative;
+  border-radius: 16px 16px 0 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  padding: 18px 10px 14px;
+  text-align: center;
+}
+
+.program-a-page .cv .hd b,
+.program-b-page .cv .hd b,
+.program-c-page .cv .hd b {
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--g);
+}
+
+.program-a-page .cv .hd span,
+.program-b-page .cv .hd span,
+.program-c-page .cv .hd span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dk);
+}
+
+.program-a-page .cv .hd small,
+.program-b-page .cv .hd small,
+.program-c-page .cv .hd small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+.program-a-page .cv th.on .hd,
+.program-b-page .cv th.on .hd,
+.program-c-page .cv th.on .hd {
+  background: var(--dk);
+  border-color: var(--dk);
+  padding-top: 26px;
+}
+
+.program-a-page .cv th.on .hd b,
+.program-b-page .cv th.on .hd b,
+.program-c-page .cv th.on .hd b {
+  color: #34d399;
+}
+
+.program-a-page .cv th.on .hd span,
+.program-b-page .cv th.on .hd span,
+.program-c-page .cv th.on .hd span {
+  color: #fff;
+}
+
+.program-a-page .cv th.on .hd small,
+.program-b-page .cv th.on .hd small,
+.program-c-page .cv th.on .hd small {
+  color: #a7e3c8;
+}
+
+.program-a-page .cv .hd em,
+.program-b-page .cv .hd em,
+.program-c-page .cv .hd em {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #34d399;
+  color: var(--dk2);
+  white-space: nowrap;
+}
+
+.program-a-page .cv tbody th,
+.program-a-page .cv tbody td,
+.program-a-page .cv tfoot th,
+.program-a-page .cv tfoot td,
+.program-b-page .cv tbody th,
+.program-b-page .cv tbody td,
+.program-b-page .cv tfoot th,
+.program-b-page .cv tfoot td,
+.program-c-page .cv tbody th,
+.program-c-page .cv tbody td,
+.program-c-page .cv tfoot th,
+.program-c-page .cv tfoot td {
+  padding: 14px 10px;
+  border-bottom: 1px dashed var(--line);
+  background: #fff;
+}
+
+.program-a-page .cv tbody th,
+.program-b-page .cv tbody th,
+.program-c-page .cv tbody th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  padding-left: 18px;
+}
+
+.program-a-page .cv tbody td,
+.program-a-page .cv tfoot td,
+.program-b-page .cv tbody td,
+.program-b-page .cv tfoot td,
+.program-c-page .cv tbody td,
+.program-c-page .cv tfoot td {
+  text-align: center;
+}
+
+.program-a-page .cv td.on,
+.program-b-page .cv td.on,
+.program-c-page .cv td.on {
+  background: #f0faf5;
+  border-left: 2px solid var(--dk);
+  border-right: 2px solid var(--dk);
+}
+
+.program-a-page .cv tr.gp th,
+.program-b-page .cv tr.gp th,
+.program-c-page .cv tr.gp th {
+  padding: 18px 18px 8px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.program-a-page .cv tr.gp th span,
+.program-b-page .cv tr.gp th span,
+.program-c-page .cv tr.gp th span {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--g2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gl);
+}
+
+.program-a-page .cv tr.gp + tr th,
+.program-a-page .cv tr.gp + tr td,
+.program-b-page .cv tr.gp + tr th,
+.program-b-page .cv tr.gp + tr td,
+.program-c-page .cv tr.gp + tr th,
+.program-c-page .cv tr.gp + tr td {
+  border-top: 0;
+}
+
+.program-a-page .cv i.ok,
+.program-a-page .cvl i.ok,
+.program-b-page .cv i.ok,
+.program-b-page .cvl i.ok,
+.program-c-page .cv i.ok,
+.program-c-page .cvl i.ok {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--g)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")
+    center/12px no-repeat;
+  vertical-align: middle;
+}
+
+.program-a-page .cv i.no,
+.program-a-page .cvl i.no,
+.program-b-page .cv i.no,
+.program-b-page .cvl i.no,
+.program-c-page .cv i.no,
+.program-c-page .cvl i.no {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: #cfd6d2;
+  vertical-align: middle;
+}
+
+.program-a-page .cv .tx,
+.program-b-page .cv .tx,
+.program-c-page .cv .tx {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gl);
+  color: var(--g2);
+}
+
+.program-a-page .cv td.on .tx,
+.program-b-page .cv td.on .tx,
+.program-c-page .cv td.on .tx {
+  background: var(--dk);
+  color: #fff;
+}
+
+.program-a-page .cv tfoot th,
+.program-b-page .cv tfoot th,
+.program-c-page .cv tfoot th {
+  text-align: left;
+  padding-left: 18px;
+  font-weight: 800;
+  color: var(--dk);
+  border-bottom: 0;
+  background: var(--bg);
+  border-radius: 0 0 0 14px;
+}
+
+.program-a-page .cv tfoot td,
+.program-b-page .cv tfoot td,
+.program-c-page .cv tfoot td {
+  background: var(--bg);
+  border-bottom: 0;
+}
+
+.program-a-page .cv tfoot td strong,
+.program-b-page .cv tfoot td strong,
+.program-c-page .cv tfoot td strong {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--dk);
+}
+
+.program-a-page .cv tfoot td.on,
+.program-b-page .cv tfoot td.on,
+.program-c-page .cv tfoot td.on {
+  background: var(--dk);
+  border-radius: 0 0 16px 16px;
+}
+
+.program-a-page .cv tfoot td.on strong,
+.program-b-page .cv tfoot td.on strong,
+.program-c-page .cv tfoot td.on strong {
+  color: #34d399;
+}
+
+.program-a-page .cvl,
+.program-b-page .cvl,
+.program-c-page .cvl {
+  margin-top: 16px;
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.program-a-page .cvl span,
+.program-b-page .cvl span,
+.program-c-page .cvl span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .program-a-page .cv,
+  .program-b-page .cv,
+  .program-c-page .cv {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 12.5px;
+  }
+
+  .program-a-page .cv thead th.lb,
+  .program-b-page .cv thead th.lb,
+  .program-c-page .cv thead th.lb {
+    width: 38%;
+    padding-left: 8px;
+    font-size: 11.5px;
+  }
+
+  .program-a-page .cv thead th,
+  .program-b-page .cv thead th,
+  .program-c-page .cv thead th {
+    padding: 0 3px 10px;
+  }
+
+  .program-a-page .cv .hd,
+  .program-b-page .cv .hd,
+  .program-c-page .cv .hd {
+    padding: 14px 2px 10px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .program-a-page .cv th.on .hd,
+  .program-b-page .cv th.on .hd,
+  .program-c-page .cv th.on .hd {
+    padding-top: 20px;
+  }
+
+  .program-a-page .cv .hd b,
+  .program-b-page .cv .hd b,
+  .program-c-page .cv .hd b {
+    font-size: 20px;
+  }
+
+  .program-a-page .cv .hd span,
+  .program-b-page .cv .hd span,
+  .program-c-page .cv .hd span {
+    font-size: 11.5px;
+  }
+
+  .program-a-page .cv .hd small,
+  .program-b-page .cv .hd small,
+  .program-c-page .cv .hd small {
+    display: none;
+  }
+
+  .program-a-page .cv .hd em,
+  .program-b-page .cv .hd em,
+  .program-c-page .cv .hd em {
+    font-size: 9.5px;
+    padding: 2px 6px;
+  }
+
+  .program-a-page .cv tbody th,
+  .program-a-page .cv tfoot th,
+  .program-b-page .cv tbody th,
+  .program-b-page .cv tfoot th,
+  .program-c-page .cv tbody th,
+  .program-c-page .cv tfoot th {
+    padding: 11px 6px 11px 8px;
+    font-size: 12.5px;
+    word-break: keep-all;
+  }
+
+  .program-a-page .cv tbody td,
+  .program-a-page .cv tfoot td,
+  .program-b-page .cv tbody td,
+  .program-b-page .cv tfoot td,
+  .program-c-page .cv tbody td,
+  .program-c-page .cv tfoot td {
+    padding: 11px 2px;
+  }
+
+  .program-a-page .cv tr.gp th,
+  .program-b-page .cv tr.gp th,
+  .program-c-page .cv tr.gp th {
+    padding: 14px 8px 6px;
+  }
+
+  .program-a-page .cv .tx,
+  .program-b-page .cv .tx,
+  .program-c-page .cv .tx {
+    font-size: 10.5px;
+    padding: 3px 6px;
+  }
+
+  .program-a-page .cv i.ok,
+  .program-b-page .cv i.ok,
+  .program-c-page .cv i.ok {
+    width: 18px;
+    height: 18px;
+    background-size: 10px;
+  }
+
+  .program-a-page .cv tfoot td strong,
+  .program-b-page .cv tfoot td strong,
+  .program-c-page .cv tfoot td strong {
+    font-size: 14px;
+  }
+
+  .program-a-page .ctm,
+  .program-b-page .ctm,
+  .program-c-page .ctm {
+    display: none !important;
+  }
+
+  .program-a-page .cvl,
+  .program-b-page .cvl,
+  .program-c-page .cvl {
+    justify-content: center;
+  }
+}
+

@@ -5712,22 +5712,23 @@ const AboutPage = ({ title, slug }: { title: string; slug: string }) => {
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="bg-white min-h-screen"
+        className="bg-white min-h-screen overflow-x-clip"
       >
         {/* 1. Hero Section */}
-        <header className="relative bg-bg-soft py-24 lg:py-32 text-slate-900 overflow-hidden border-b border-emerald-100">
-          <div className="absolute inset-0 opacity-10">
+        <header className="relative bg-bg-soft py-16 sm:py-24 lg:py-32 text-slate-900 overflow-hidden border-b border-emerald-100">
+          <div className="absolute inset-0">
             <img 
-              src="https://9tsiiw6i9140.edge.naverncp.com/files/sgrsoft/202603/108dc8a54f0375a15fc274ee25a9311f.png" 
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" 
               alt="Center Introduction Hero" 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover opacity-25"
               referrerPolicy="no-referrer"
             />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#F0FDF4]/90 via-[#F0FDF4]/70 to-[#F0FDF4]/40" />
           </div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
             <div className="max-w-3xl">
-              <h1 className="text-4xl lg:text-6xl font-black mb-8 tracking-tight leading-tight font-display">센터 소개</h1>
-              <p className="text-xl text-slate-500 leading-relaxed font-bold">
+              <h1 className="text-[36px] sm:text-4xl lg:text-6xl font-black mb-5 sm:mb-8 tracking-tight leading-tight font-display">센터 소개</h1>
+              <p className="text-[15.5px] sm:text-xl text-slate-500 leading-relaxed font-medium sm:font-bold break-keep">
                 성범죄 재범방지교육·양형자료 지원센터 MHS는 단순한 비난이 아닌 실질적인 교정을 통해 재범 없는 안전한 사회를 만듭니다.
               </p>
             </div>
@@ -5735,15 +5736,18 @@ const AboutPage = ({ title, slug }: { title: string; slug: string }) => {
         </header>
 
         {/* 2. 센터 소개 텍스트 영역 */}
-        <section className="py-24 lg:py-32 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <section className="py-16 sm:py-24 lg:py-32 bg-white">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <div>
-                <h2 className="text-3xl lg:text-4xl font-black text-slate-900 mb-8 font-display">사건을 이해하는 전문 심리상담</h2>
-                <div className="space-y-6 text-lg text-slate-600 leading-relaxed font-bold">
+                <h2 className="text-[26px] sm:text-3xl lg:text-4xl font-black text-slate-900 mb-6 sm:mb-8 font-display tracking-tight leading-snug break-keep">
+                  사건을 이해하는 전문 심리상담
+                </h2>
+                <div className="space-y-5 sm:space-y-6 text-[15.5px] sm:text-lg text-slate-600 leading-relaxed font-medium sm:font-bold break-keep">
                   <p>본 센터는 성범죄 사건과 관련된 심리상담을 전문적으로 진행하는 상담기관입니다.</p>
                   <p>
-                    성범죄 사건은 단순한 개인의 심리 문제만으로 설명하기 어려운 경우가 많습니다.<br />
+                    성범죄 사건은 단순한 개인의 심리 문제만으로 설명하기 어려운 경우가 많습니다.
+                    <br className="hidden sm:inline" />{' '}
                     수사 절차, 법적 상황, 사회적 관계, 개인의 심리 상태가 동시에 영향을 미치는 복합적인 상황이기 때문입니다.
                   </p>
                   <p>이러한 이유로 성범죄 사건 상담은 일반적인 심리 상담과는 다른 접근이 필요합니다.</p>
@@ -5752,7 +5756,7 @@ const AboutPage = ({ title, slug }: { title: string; slug: string }) => {
                   </p>
                 </div>
               </div>
-              <div className="rounded-[40px] overflow-hidden shadow-2xl border-8 border-white">
+              <div className="rounded-[28px] sm:rounded-[40px] overflow-hidden shadow-2xl border-4 sm:border-8 border-white">
                 <img 
                   src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" 
                   alt="Counseling Session" 
@@ -5765,13 +5769,13 @@ const AboutPage = ({ title, slug }: { title: string; slug: string }) => {
         </section>
 
         {/* 3. 센터 핵심 가치 섹션 */}
-        <section className="py-24 lg:py-32 bg-bg-soft">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-20">
-              <h2 className="text-3xl lg:text-4xl font-black text-slate-900 mb-4 font-display">센터 핵심 가치</h2>
-              <p className="text-lg text-slate-500 font-bold">우리가 지향하는 전문성과 변화의 방향입니다.</p>
+        <section className="py-16 sm:py-24 lg:py-32 bg-bg-soft">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="text-center mb-12 sm:mb-20">
+              <h2 className="text-[28px] sm:text-3xl lg:text-4xl font-black text-slate-900 mb-3 sm:mb-4 font-display tracking-tight">센터 핵심 가치</h2>
+              <p className="text-[15px] sm:text-lg text-slate-500 font-medium sm:font-bold break-keep">우리가 지향하는 전문성과 변화의 방향입니다.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
               {[
                 {
                   title: "성범죄 사건 상담 경험 기반 전문 상담",
@@ -5794,14 +5798,242 @@ const AboutPage = ({ title, slug }: { title: string; slug: string }) => {
                   desc: "충동 조절, 자기 이해, 행동 패턴 점검 등을 통해 변화의 방향을 준비합니다."
                 }
               ].map((card, idx) => (
-                <div key={idx} className="bg-white p-10 rounded-[40px] shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all group">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:bg-emerald-600 group-hover:text-white transition-all">
-                    <ShieldCheck className="w-6 h-6" />
+                <div key={idx} className="bg-white p-7 sm:p-10 rounded-[28px] sm:rounded-[40px] shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 sm:mb-8 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <h3 className="text-xl font-black text-slate-900 mb-4 font-display">{card.title}</h3>
-                  <p className="text-slate-500 leading-relaxed text-sm font-bold">{card.desc}</p>
+                  <h3 className="text-[18px] sm:text-xl font-black text-slate-900 mb-3 sm:mb-4 font-display leading-snug break-keep">{card.title}</h3>
+                  <p className="text-slate-500 leading-relaxed text-[13.5px] sm:text-sm font-medium sm:font-bold break-keep">{card.desc}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. 센터 운영 구조 섹션 */}
+        <section className="py-16 sm:py-24 lg:py-32 bg-white">
+          <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="text-center mb-10 sm:mb-14">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] sm:text-xs font-extrabold tracking-[0.14em] uppercase mb-4">
+                ORGANIZATION
+              </span>
+              <h2 className="text-[28px] sm:text-3xl lg:text-4xl font-black text-slate-900 mb-3 sm:mb-4 font-display tracking-tight">
+                센터 운영 구조
+              </h2>
+              <p className="text-[14.5px] sm:text-base lg:text-lg text-slate-500 font-medium sm:font-bold leading-relaxed break-keep max-w-2xl mx-auto">
+                한국MHS심리상담센터 산하 전문기관으로, 재범방지교육과 양형치료 지원을 함께 운영합니다.
+              </p>
+            </div>
+
+            {/* Tier 1: 모기관 */}
+            <div className="flex flex-col items-center">
+              <div className="w-full max-w-[280px] sm:max-w-[300px] bg-white border border-emerald-100 rounded-[22px] sm:rounded-[24px] px-7 sm:px-10 py-6 sm:py-7 text-center shadow-[0_12px_32px_rgba(15,23,42,0.06)]">
+                <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-2.5">
+                  모기관
+                </span>
+                <p className="text-[18px] sm:text-[21px] font-black text-slate-900 tracking-tight leading-snug break-keep">
+                  한국MHS심리상담센터
+                </p>
+              </div>
+              <div className="w-[1.5px] h-7 sm:h-8 bg-emerald-200" />
+            </div>
+
+            {/* Tier 2: 산하 센터 */}
+            <div className="relative bg-[#064e3b] rounded-[24px] sm:rounded-[28px] px-6 py-7 sm:px-10 sm:py-9 shadow-[0_20px_45px_rgba(6,78,59,0.22)] overflow-hidden">
+              {/* Decorative subtle right curved highlight */}
+              <div className="pointer-events-none absolute -right-16 -top-12 sm:-right-20 sm:-top-16 w-52 h-52 sm:w-72 sm:h-72 rounded-full bg-emerald-500/15" />
+              <div className="pointer-events-none absolute -left-20 -bottom-24 w-48 h-48 rounded-full bg-emerald-400/10 hidden sm:block" />
+
+              <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 text-center sm:text-left">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#10b981] text-white flex items-center justify-center shadow-lg shrink-0">
+                  <Scale className="w-7 h-7 sm:w-8 sm:h-8 stroke-[2.2]" />
+                </div>
+                <div>
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-white/15 border border-white/15 text-emerald-100 text-[11px] font-bold mb-2">
+                    산하 센터
+                  </span>
+                  <h3 className="text-[20px] sm:text-[24px] lg:text-[28px] font-black text-white tracking-tight leading-snug break-keep">
+                    성범죄 재범방지교육·양형자료 지원센터 MHS
+                  </h3>
+                  <p className="text-[11px] sm:text-xs font-bold tracking-[0.14em] text-emerald-300 uppercase mt-1.5">
+                    MHS COUNSELING CENTER
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Connector: Tier 2 -> Tier 3 (Desktop T-branch) */}
+            <div className="hidden lg:flex flex-col items-center">
+              <div className="w-[1.5px] h-7 bg-emerald-200" />
+              <div className="w-[calc(50%+16px)] h-7 border-t-[1.5px] border-x-[1.5px] border-emerald-200" />
+            </div>
+
+            {/* Connector: Tier 2 -> Card 01 (Mobile/Tablet vertical line) */}
+            <div className="flex lg:hidden justify-center">
+              <div className="w-[1.5px] h-7 bg-emerald-200" />
+            </div>
+
+            {/* Tier 3: Two Pillar Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-8 items-stretch">
+              {/* Card 01: 재범방지교육 */}
+              <div className="bg-white border border-slate-100 rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 lg:p-9 shadow-[0_14px_38px_rgba(15,23,42,0.06)] flex flex-col">
+                <div className="flex items-center gap-3.5 sm:gap-4">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] sm:text-xs font-extrabold text-emerald-600 tracking-wider leading-none mb-1">
+                      01
+                    </div>
+                    <h4 className="text-[20px] sm:text-[22px] font-black text-slate-900 tracking-tight leading-tight">
+                      재범방지교육
+                    </h4>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-[13.5px] sm:text-sm text-slate-500 font-medium leading-relaxed break-keep">
+                  충동 조절, 자기 이해, 행동 패턴 점검 등을 통해 변화의 방향을 준비합니다.
+                </p>
+
+                {/* 운영 방식 */}
+                <div className="mt-6">
+                  <div className="text-xs font-extrabold text-emerald-700 mb-2.5">운영 방식</div>
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div className="bg-[#f2fbf7] border border-emerald-100/80 rounded-xl px-3 py-3 sm:py-3.5 text-center text-[12.5px] sm:text-[13.5px] font-bold text-[#064e3b] flex items-center justify-center leading-snug break-keep">
+                      비대면 온라인 강의
+                    </div>
+                    <div className="bg-[#f2fbf7] border border-emerald-100/80 rounded-xl px-3 py-3 sm:py-3.5 text-center text-[12.5px] sm:text-[13.5px] font-bold text-[#064e3b] flex items-center justify-center leading-snug break-keep">
+                      Zoom 실시간 화상 상담
+                    </div>
+                  </div>
+                </div>
+
+                {/* 교육 과정 */}
+                <div className="mt-5">
+                  <div className="text-xs font-extrabold text-emerald-700 mb-2.5">교육 과정</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {[
+                      { code: 'A', label: '베이직', to: '/program/a', special: false },
+                      { code: 'B', label: '코어', to: '/program/b', special: false },
+                      { code: 'C', label: '어드밴스드', to: '/program/c', special: false },
+                      { code: 'S', label: '스페셜 케어', to: '/program/s', special: true },
+                    ].map((course) => (
+                      <Link
+                        key={course.code}
+                        to={course.to}
+                        className={
+                          course.special
+                            ? "bg-[#064e3b] border border-[#064e3b] rounded-xl py-3.5 sm:py-4 px-2 text-center hover:bg-[#053f30] transition-colors flex flex-col items-center justify-center shadow-sm"
+                            : "bg-white border border-slate-200/80 rounded-xl py-3.5 sm:py-4 px-2 text-center hover:border-emerald-300 hover:shadow-sm transition-all flex flex-col items-center justify-center"
+                        }
+                      >
+                        <span
+                          className={
+                            course.special
+                              ? "text-[22px] sm:text-[24px] font-black text-white leading-none"
+                              : "text-[22px] sm:text-[24px] font-black text-[#064e3b] leading-none"
+                          }
+                        >
+                          {course.code}
+                        </span>
+                        <span
+                          className={
+                            course.special
+                              ? "text-[11.5px] sm:text-xs font-bold text-emerald-50 mt-1.5 break-keep"
+                              : "text-[11.5px] sm:text-xs font-bold text-slate-600 mt-1.5 break-keep"
+                          }
+                        >
+                          {course.label}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* S 스페셜 케어 안내 바 */}
+                <div className="mt-4 bg-[#f2fbf7] border border-emerald-100 rounded-xl px-4 py-3 sm:px-3.5 sm:py-2.5 flex flex-col items-start sm:flex-row sm:items-center gap-2 sm:gap-2.5">
+                  <span className="inline-block bg-[#064e3b] text-white text-[10.5px] sm:text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0 leading-none">
+                    S 스페셜 케어
+                  </span>
+                  <span className="text-[12px] sm:text-[12.5px] font-bold text-[#064e3b] leading-snug break-keep">
+                    대면 상담 가능 · 전화 상담으로 개별 안내
+                  </span>
+                </div>
+              </div>
+
+              {/* Mobile/Tablet vertical connector between Card 01 and Card 02 */}
+              <div className="flex lg:hidden justify-center">
+                <div className="w-[1.5px] h-7 bg-emerald-200" />
+              </div>
+
+              {/* Card 02: 양형자료 지원 */}
+              <div className="bg-white border border-slate-100 rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 lg:p-9 shadow-[0_14px_38px_rgba(15,23,42,0.06)] flex flex-col">
+                <div className="flex items-center gap-3.5 sm:gap-4">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <FileText className="w-6 h-6 sm:w-7 sm:h-7" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] sm:text-xs font-extrabold text-emerald-600 tracking-wider leading-none mb-1">
+                      02
+                    </div>
+                    <h4 className="text-[20px] sm:text-[22px] font-black text-slate-900 tracking-tight leading-tight">
+                      양형자료 지원
+                    </h4>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-[13.5px] sm:text-sm text-slate-500 font-medium leading-relaxed break-keep">
+                  상담 경과와 재범 방지 노력, 변화 과정 등을 절차에 맞게 정리하는 상담을 진행합니다.
+                </p>
+
+                {/* 3-Step Flow */}
+                <div className="mt-6 relative flex flex-col gap-3.5 flex-1 justify-center">
+                  {/* Vertical connecting line behind step badges */}
+                  <div className="pointer-events-none absolute left-[32.5px] sm:left-[36.5px] top-6 bottom-6 w-[1.5px] bg-emerald-200" />
+
+                  <div className="relative z-10 bg-white border border-slate-200/80 rounded-2xl px-4 sm:px-5 py-4 flex items-center gap-3.5 sm:gap-4 shadow-[0_4px_14px_rgba(15,23,42,0.03)]">
+                    <span className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 font-black text-sm flex items-center justify-center shrink-0">
+                      1
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[14.5px] sm:text-[15px] font-black text-slate-900 leading-tight break-keep">
+                        재범방지교육 이수
+                      </div>
+                      <div className="text-[12px] sm:text-[12.5px] font-medium text-slate-500 mt-1 break-keep">
+                        A · B · C · S 과정 중 선택
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 bg-white border border-slate-200/80 rounded-2xl px-4 sm:px-5 py-4 flex items-center gap-3.5 sm:gap-4 shadow-[0_4px_14px_rgba(15,23,42,0.03)]">
+                    <span className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 font-black text-sm flex items-center justify-center shrink-0">
+                      2
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[14.5px] sm:text-[15px] font-black text-slate-900 leading-tight break-keep">
+                        단계별 자료 정리
+                      </div>
+                      <div className="text-[12px] sm:text-[12.5px] font-medium text-slate-500 mt-1 break-keep">
+                        상담 경과 · 재범 방지 노력 · 변화 과정
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 bg-[#064e3b] border border-[#064e3b] rounded-2xl px-4 sm:px-5 py-4 flex items-center gap-3.5 sm:gap-4 shadow-[0_12px_26px_rgba(6,78,59,0.18)]">
+                    <span className="w-8 h-8 rounded-full bg-[#10b981] text-white font-black text-sm flex items-center justify-center shrink-0">
+                      3
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[14.5px] sm:text-[15px] font-black text-white leading-tight break-keep">
+                        양형자료 지원
+                      </div>
+                      <div className="text-[12px] sm:text-[12.5px] font-medium text-emerald-100/90 mt-1 break-keep">
+                        절차에 맞춘 양형자료 준비
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
